@@ -89,6 +89,9 @@ ul{padding-left:22px}li{margin-top:8px}
       que pede atenção. Sem chave de IA, nada disso sai do mapp.</li>
     <li><b>Cópia de segurança.</b> Se o administrador ligar a opção do Google Drive, a cópia sai cifrada (AES-256) antes
       de sair, e o Google não consegue ler.</li>
+    <li><b>Backup diário do servidor.</b> Uma vez por dia, uma cópia da pasta de dados sai cifrada (age) para o Backblaze
+      B2, onde ninguém consegue apagá-la nos primeiros 30 dias. Só o administrador tem a chave que abre essa cópia, guardada fora do servidor; a
+      pasta de quem é convidado continua cifrada com a senha da própria pessoa, e por isso nem essa chave a abre.</li>
     <li><b>Open Finance (opcional).</b> Quem liga usa a própria conta do Pluggy. A senha do banco nunca passa pelo mapp, e
       ele lê só lançamentos e faturas.</li>
   </ul>
