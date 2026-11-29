@@ -1042,10 +1042,18 @@ if (hv) document.body.className = "h" + hv.toUpperCase();
 /* esteira: as logos do mapp (o Σ nas 8 combinações de cor do guia de marca) */
 const caras = Object.keys(AGENTES);
 document.getElementById("nCaras").dataset.conta = caras.length;
-const logos = ordem => ordem.map(n => `<div class="ic lg lg${n}">${SIGMA}</div>`).join("").repeat(3);
+const logos = ordem => ordem.map(n => `<div class="ic lg lg${n}">${SIGMA}</div>`).join("");
 const f1 = logos([0, 1, 2, 3, 4, 5, 6, 7]), f2 = logos([5, 3, 7, 1, 6, 0, 4, 2]);
-document.getElementById("t1").innerHTML = f1 + f1;
-document.getElementById("t2").innerHTML = f2 + f2;
+enche("t1", f1, 77.7); enche("t2", f2, 77.7);
+
+/* esteiras de pôsteres e de cenas: cada metade do trilho cobre a tela mais larga (até 2560 px), senão sobra um vão
+   no fim da volta; a duração sai da largura, para andar a ~70 px/s (a de volta um pouco mais devagar) */
+function enche(id, html, passo) {
+  const el = document.getElementById(id), n = (html.match(/<img|class="ic lg/g) || []).length, reps = Math.ceil(2600 / (n * passo));
+  const metade = html.repeat(reps);
+  el.innerHTML = metade + metade;
+  el.style.animationDuration = (n * reps * passo / (el.classList.contains("volta") ? 60 : 70)).toFixed(1) + "s";
+}
 
 /* palavra que gira no título */
 const palavras = ["só.", "seu.", "leve.", "lindo."];
@@ -1433,7 +1441,7 @@ setTimeout(() => { tvHeroCel.ir("gente"); tvHeroCel.rodarTour(TV_TOUR_CEL.slice(
   const todos = ["the-last-of-us", "frieren", "vale-tudo", "stranger-things", "pousando-no-amor", "bluey", "ruptura", "one-piece", "avenida-brasil", "arcane", "wandinha", "jujutsu-kaisen", "o-urso", "uma-advogada-extraordinaria", "round-6", "mania-de-voce", "the-boys", "hora-de-aventura", "a-casa-do-dragao"];
   const fila = l => l.map(n => `<img class="tv-po" src="${PO(n)}" alt="" loading="lazy">`).join("");
   const a = fila(todos.slice(0, 10)), b = fila(todos.slice(9).concat(todos.slice(0, 1)));
-  document.getElementById("tvT1").innerHTML = a + a; document.getElementById("tvT2").innerHTML = b + b;
+  enche("tvT1", a, 134); enche("tvT2", b, 134);
   document.getElementById("tvPecaHoje").innerHTML = [["the-last-of-us", "The Last of Us", "T2 · E4", "agora"], ["frieren", "Frieren", "T2 · E8", "12h"], ["vale-tudo", "Vale Tudo", "Cap. 152", "21h20"], ["bluey", "Bluey", "T3 · E40", "16h"]]
     .map(([s, n, e, h], i) => `<div class="lin" style="animation-delay:${i * .1}s"><img src="${PO(s)}" alt=""><div><b>${n}</b><small>${e}</small></div><span class="v">${h}</span></div>`).join("");
   document.getElementById("tvPecaLista").innerHTML = TV_LISTA.assistindo.slice(0, 6)
@@ -1573,7 +1581,7 @@ setTimeout(() => { rlHeroCel.rodarTour([["voltar",2400],["menu",2000]].concat(RL
   const tile = (n, b) => `<div class="rl-tile-e${b ? " bon" : ""}"><img src="${RI(n)}" alt="" loading="lazy"></div>`;
   const mistura = (cs, bs) => cs.map((c, i) => tile(c) + tile(bs[i * 2], 1) + tile(bs[i * 2 + 1], 1)).join("");
   const a = mistura(cenas.slice(0, 4), bon.slice(0, 8)), b = mistura(cenas.slice(4), bon.slice(8));
-  document.getElementById("rlT1").innerHTML = a + a; document.getElementById("rlT2").innerHTML = b + b;
+  enche("rlT1", a, 164); enche("rlT2", b, 164);
   document.getElementById("rlPecaCronica").innerHTML = [["📜", "Mestre", "Na vila mineradora, o sino da capela abandonada toca sozinho toda meia-noite."], ["🎲", "Percepção · Davi", "1d20 (14) + 1 = 15 · sucesso"], ["🧝", "Pip · companheiro IA", "Pegadas pequenas na lama da praça. Vão para a capela."]]
     .map(([q, n, t], i) => `<div class="lin rl-lin" style="animation-delay:${i * .1}s"><span class="q">${q}</span><div><b>${n}</b><small>${t}</small></div></div>`).join("");
   document.getElementById("rlPecaPovos").innerHTML = RL_POVOS.map(([, n, b], i) => `<figure style="animation-delay:${i * .06}s"><img src="${RI(b)}" alt=""><figcaption>${n}</figcaption></figure>`).join("");
