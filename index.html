@@ -80,9 +80,6 @@ button{font:inherit;color:inherit}
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
 .nav.solido{background:var(--pagina);box-shadow:0 1px 0 var(--linha)}
 .nav .miolo{display:flex;align-items:center;gap:28px;height:60px}
-.marca{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;letter-spacing:-.02em}
-.marca span{text-box:trim-both ex alphabetic}
-@supports not (text-box:trim-both ex alphabetic){.marca span{transform:translateY(-.14em)}}
 .nav nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--tx2)}
 .nav nav a{transition:color .2s}.nav nav a:hover,.nav nav a.ativo{color:var(--tx)}
 .nav .bt{padding:8px 16px;font-size:14px}
@@ -97,7 +94,7 @@ button{font:inherit;color:inherit}
 .hero .sig{margin:0 auto 26px;border-radius:20px;box-shadow:0 16px 40px rgba(43,45,49,.18);animation:entra 1s var(--mola) both}
 .hero h1{font-size:clamp(48px,9vw,104px);line-height:.98;letter-spacing:-.045em}
 .hero h1 .gira{display:inline-block;color:var(--roxo-forte)}
-.hero h1 .gira span{display:inline-block;animation:troca .6s var(--expo)}
+.hero h1 .gira span,.vh h1 .gira span{display:inline-block;animation:troca .6s var(--expo)}
 .hero .lead{margin:24px auto 34px;max-width:620px}
 .botoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .palco{position:relative;max-width:1060px;margin:70px auto 0}
@@ -410,19 +407,300 @@ html.foto{scroll-behavior:auto}.foto .sobe{opacity:1;transform:none}.foto .bolha
   .bolha{display:none}
   .final{border-radius:28px;padding:60px 20px}
 }
+
+/* ---------- site único (opção B, 29/11/2026): o seletor do topo troca a visão inteira entre mapp, realms e mapptv ----------
+   Cada visão usa só as cores do guia de marca do seu projeto: realms em marca/guia.py, mapptv em web/css/tokens.css. */
+.projetos{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--seg);flex:none}
+.projetos button{display:flex;align-items:center;gap:7px;border:0;background:none;border-radius:999px;padding:4px 12px 4px 4px;font-size:13.5px;font-weight:650;color:var(--tx2);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.projetos button:hover{color:var(--tx)}
+.projetos button[aria-selected="true"]{background:var(--knob);color:var(--tx);box-shadow:var(--sombra-knob)}
+.projetos svg,.projetos img{width:24px;height:24px;border-radius:7px;display:block;flex:none}
+.projetos img[src$="realms.svg"],.px{image-rendering:pixelated}
+.nav [data-so]{display:none}
+body[data-visao="mapp"] .nav [data-so="mapp"],body[data-visao="realms"] .nav [data-so="realms"],body[data-visao="tv"] .nav [data-so="tv"]{display:inline-flex}
+body:not([data-visao="mapp"]) .nav nav{display:none}
+body:not([data-visao="mapp"]) .nav .entrar{margin-left:auto}
+.nav span.entrar{cursor:default}.nav span.entrar:hover{transform:none}
+main[data-visao-de]{animation:visao .4s var(--suave)}
+@keyframes visao{from{opacity:0}to{opacity:1}}
+.nav .miolo{max-width:1320px}.nav nav a{white-space:nowrap}
+@media (max-width:1260px){.nav nav{display:none}.nav .entrar{margin-left:auto}}
+@media (max-width:640px){.projetos span{display:none}.projetos button{padding:4px}.nav .entrar small{display:none}}
+
+/* realms: os temas do próprio jogo (web/style.css). Escuro = A, pedra e ouro (o padrão do jogo); claro = B, couro e pergaminho */
+body[data-visao="realms"]{--rl-tinta:#121214;--rl-tinta-rgb:18 18 20;--rl-baia:#121214;--rl-s1:#202024;--rl-s2:#2e2e34;--rl-borda:#3d3d45;
+  --rl-tx:#f0efec;--rl-tx2:#bebdb8;--rl-ouro:#e8b54a;--rl-ouro-rgb:232 181 74;--rl-ouro-hi:#ffdb8c;--rl-ouro-hi-rgb:255 219 140;--rl-ouro-lo:#9c6a1c;--rl-ac-tx:#1c1206;
+  --rl-final:var(--rl-ouro);--rl-final-tx:var(--rl-ac-tx);
+  --pagina:#19191c;--faixa:var(--rl-s1);--cartao:var(--rl-s1);--cartao2:var(--rl-s2);--seg:var(--rl-s1);--knob:var(--rl-borda);
+  --tx:var(--rl-tx);--tx2:var(--rl-tx2);--linha:var(--rl-borda);--roxo-forte:var(--rl-ouro);--vh-ac:var(--rl-ouro);--vh-ac-tx:var(--rl-ac-tx);--vh-ac2:var(--rl-ouro-hi);
+  --sombra-knob:inset 0 0 0 1px var(--rl-borda);color-scheme:dark;
+  /* o realms é escuro nos dois temas: os tons de apoio vêm do escuro do site, não do claro */
+  --ficha:var(--rl-s2);--roxo-suave:rgba(176,150,255,.16);--verde-s:rgba(90,223,156,.14);--verde-t:#5ADF9C;--azul-s:rgba(106,170,255,.14);--azul-t:#6AAAFF;
+  --laranja-s:rgba(255,178,87,.14);--laranja-t:#FFB257;--rosa-s:rgba(255,138,165,.14);--rosa-t:#FF8AA5;--ciano-s:rgba(85,214,236,.14);
+  --destaque:var(--rl-ouro);--destaque-fg:var(--rl-ac-tx);--destaque-mu:rgba(0,0,0,.6);
+  --sombra-c:inset 0 0 0 1px rgba(255,255,255,.04);--sombra-in:inset 0 0 0 1px rgba(255,255,255,.04);--sombra:0 24px 60px rgba(0,0,0,.4)}
+body[data-visao="realms"] :is(.vh h1,.tit,.vh-card h3){font-family:"Courier New",ui-monospace,monospace;letter-spacing:-.01em}
+/* mapptv: papel, superfície e a piscina da marca */
+body[data-visao="tv"]{--pagina:#F1F4F8;--faixa:#FFFFFF;--cartao:#FFFFFF;--cartao2:#FFFFFF;--seg:#E2E5E9;--knob:#FFFFFF;
+  --tx:#13161D;--tx2:#575B64;--linha:#E2E5E9;--roxo-forte:#034B58;--vh-ac:#13161D;--vh-ac-tx:#FFFFFF;--vh-ac2:#7DE2FA;
+  --tv-manga:#F8C885;--tv-piscina:#7DE2FA;--tv-goiaba:#FEBCCF;--tv-mate:#B5E09E;--tv-jabuticaba:#E4C1FF;color-scheme:light}
+body[data-visao="tv"] .sobretit{color:#034B58}
+
+.vh{padding:150px 0 40px;text-align:center}
+.vh-sig{display:block;margin:0 auto 26px;border-radius:22px;animation:entra 1s var(--mola) both}
+.vh h1{font-size:clamp(42px,8vw,92px);line-height:1;letter-spacing:-.04em}
+.vh h1 em{font-style:normal;color:var(--vh-ac)}
+body[data-visao="tv"] .vh h1 em{display:inline-block;line-height:.9;background:var(--vh-ac2);border-radius:.18em;padding:0 .1em .04em}
+body[data-visao="tv"] .vh h1{line-height:1.08}
+.vh .lead{margin:24px auto 34px;max-width:640px}
+.bt.vh-p{background:var(--vh-ac);color:var(--vh-ac-tx)}
+span.bt.vh-p{cursor:default}span.bt.vh-p:hover{transform:none}
+body:not([data-visao="mapp"]) .bt.o{color:var(--tx)}
+body:not([data-visao="mapp"]) .nav .bt.r{background:var(--vh-ac);color:var(--vh-ac-tx);box-shadow:none}
+.vh-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.vh-cards.quatro{grid-template-columns:repeat(4,1fr)}
+.vh-card{background:var(--cartao);border-radius:24px;padding:28px;box-shadow:var(--sombra-c)}
+.faixa .vh-card{background:var(--pagina)}
+.vh-card h3{font-size:20px;margin-bottom:8px}.vh-card p{margin:0;color:var(--tx2)}
+body[data-visao="realms"] .vh-card{box-shadow:inset 0 0 0 1px var(--rl-borda)}
+.vh-final{background:var(--faixa);border-radius:40px;padding:80px 30px;text-align:center}
+.vh-final .lead{margin-left:auto;margin-right:auto}
+body[data-visao="realms"] .vh-final{box-shadow:inset 0 0 0 1px var(--rl-borda)}
+
+
+@media (max-width:860px){
+  .vh-cards,.vh-cards.quatro{grid-template-columns:1fr}
+  .vh{padding-top:120px}
+}
+
+/* ---------- mapptv: a demonstração com pôsteres reais (cores do tokens.css do mapptv) ---------- */
+.tela-esc>.tvd{position:absolute;left:0;top:0;transform-origin:0 0}
+.tvd{--p:#F1F4F8;--s:#FFFFFF;--t:#13161D;--t2:#575B64;--l:#E2E5E9;
+  --manga:#F8C885;--goiaba:#FEBCCF;--jabu:#E4C1FF;--pisc:#7DE2FA;--mate:#B5E09E;
+  --manga-f:#E19B1B;--pisc-f:#07BFDE;--mate-f:#80BF59;
+  --manga-t:#5B3B00;--pisc-t:#034B58;--mate-t:#294D0D;--jabu-t:#533169;
+  --manga-s:#FEE3C0;--pisc-s:#C0F2FE;--goiaba-s:#FEDEE7;
+  background:var(--p);color:var(--t);font-size:14px;overflow:hidden;text-align:left;line-height:1.35}
+:root[data-theme="dark"] .tvd{--p:#13161C;--s:#1E2229;--t:#F0F2F6;--t2:#A7ABB3;--l:#32353D;--manga-s:#382810;--goiaba-s:#3E212A}
+.tvd.pc{width:1100px;height:690px;display:flex;flex-direction:column}
+.tvd.cel{width:360px;height:760px;display:flex;flex-direction:column}
+.tvd b{font-weight:700}.tvd small{color:var(--t2);font-size:12px}
+.tvd button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.tvd img{display:block;object-fit:cover;background:var(--l)}
+.tv-barra{display:flex;align-items:center;gap:22px;padding:16px 26px;background:var(--s);border-bottom:1px solid var(--l)}
+.tv-logo{font-weight:800;font-size:21px;letter-spacing:-.04em;display:flex;align-items:center;gap:4px}
+.tv-logo i{font-style:normal;font-size:12px;background:var(--pisc);color:var(--pisc-t);border-radius:999px;padding:1px 7px;letter-spacing:0}
+.tv-abas{display:flex;gap:4px}
+.tv-aba{padding:8px 15px!important;border-radius:999px;font-weight:600;color:var(--t2)!important;transition:background .25s,color .25s}
+.tv-aba.on{background:var(--t)!important;color:var(--s)!important}
+.tv-busca{margin-left:auto;width:270px;padding:9px 15px;border-radius:999px;background:var(--p);color:var(--t2);font-size:13px}
+.tv-corpo{flex:1;overflow:hidden;padding:22px 26px;position:relative}
+.cel .tv-corpo{padding:14px 14px 0}
+.tv-topo-cel{display:flex;align-items:center;justify-content:space-between;padding:44px 18px 10px;background:var(--s)}
+.tv-bb{display:grid;grid-template-columns:repeat(4,1fr);background:var(--s);border-top:1px solid var(--l);padding:8px 6px 26px}
+.tv-bb button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--t2)!important}
+.tv-bb button span{font-size:19px;line-height:1;filter:grayscale(1);opacity:.6}
+.tv-bb button.on{color:var(--t)!important}.tv-bb button.on span{filter:none;opacity:1}
+.tv-entra{animation:tvEntra .45s var(--mola) both;display:flex;flex-direction:column;gap:14px}
+@keyframes tvEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tv-tit{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.tv-cols{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+.tv-pilha{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tv-card{background:var(--s);border-radius:20px;padding:14px 16px}
+.tv-cont{display:flex;gap:14px;background:var(--pisc);color:var(--pisc-t);border-radius:22px;padding:14px;align-items:center}
+.tv-cont img{width:74px;height:111px;border-radius:12px;flex:none}
+.cel .tv-cont img{width:62px;height:93px}
+.tv-cont small{color:var(--pisc-t);opacity:.8;font-weight:700;letter-spacing:.05em}
+.tv-cont h4{font-size:20px;margin:2px 0;letter-spacing:-.02em}
+.tv-vi{margin-top:10px;background:var(--pisc-t)!important;color:#fff!important;border-radius:999px;padding:8px 16px!important;font-weight:700}
+.tv-vi.ok{background:#294D0D!important}
+.tv-barrinha{height:6px;border-radius:9px;background:rgba(3,75,88,.18);margin-top:8px;overflow:hidden;width:190px}
+.tv-barrinha i{display:block;height:100%;background:var(--pisc-t);border-radius:9px;transition:width .6s var(--mola)}
+.tv-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tv-dia{background:var(--p);border-radius:14px;padding:8px 2px;text-align:center;font-size:11px;color:var(--t2)}
+.tv-dia b{display:block;font-size:16px;color:var(--t)}
+.tv-dia i{display:block;width:6px;height:6px;border-radius:50%;margin:4px auto 0}
+.tv-dia.tem i{background:var(--pisc-f)}
+.tv-dia.hoje{background:var(--t);color:var(--s)}.tv-dia.hoje b{color:var(--s)}
+.tv-lin{display:flex;align-items:center;gap:12px;padding:7px 0;width:100%;text-align:left}
+.tv-lin+.tv-lin{border-top:1px solid var(--l)}
+.tv-lin img{width:38px;height:57px;border-radius:8px;flex:none}
+.tv-lin .hr{margin-left:auto;font-weight:700;background:var(--manga-s);border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap}
+.tv-lin b{display:block}
+.tv-pops{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tv-pops img{width:100%;aspect-ratio:2/3;border-radius:12px;transition:transform .35s var(--mola)}
+.tv-pops button:hover img{transform:translateY(-4px)}
+.tv-seg{display:inline-flex;align-self:flex-start;background:var(--s);border-radius:999px;padding:4px;gap:2px}
+.tv-seg button{padding:7px 14px!important;border-radius:999px;font-weight:600;color:var(--t2)!important;font-size:13px}
+.tv-seg button.on{background:var(--t)!important;color:var(--s)!important}
+.tv-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.cel .tv-grade{grid-template-columns:repeat(3,1fr);gap:10px}
+.tv-grade figure,.tv-fav figure{margin:0}
+.tv-grade img{width:100%;aspect-ratio:2/3;border-radius:12px}
+.tv-grade figcaption{font-size:12px;font-weight:600;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-prog{height:5px;border-radius:9px;background:var(--l);margin-top:5px;overflow:hidden}
+.tv-prog i{display:block;height:100%;background:var(--mate-f)}
+.tv-feed{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.cel .tv-feed{grid-template-columns:1fr;gap:10px}
+.tv-post{background:var(--s);border-radius:20px;padding:14px;display:flex;gap:12px}
+.tv-post>div{flex:1;min-width:0}
+.tv-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;color:#13161D}
+.tv-post p{margin:5px 0 0}
+.tv-post .alvo{display:flex;gap:10px;align-items:center;margin-top:8px;background:var(--p);border-radius:12px;padding:6px}
+.tv-post .alvo img{width:28px;height:42px;border-radius:6px}
+.tv-est{color:var(--manga-f);letter-spacing:1px}
+.tv-reac{display:flex;gap:6px;margin-top:8px}
+.tv-reac button{background:var(--p)!important;border-radius:999px;padding:4px 10px!important;font-size:12px}
+.tv-reac button.on{box-shadow:inset 0 0 0 1.5px var(--pisc-f)}
+.t-spoiler{position:relative;display:block;width:100%;text-align:left;border-radius:10px;margin-top:6px;cursor:pointer}
+.t-spoiler span{display:block;filter:blur(6px);transition:filter .4s}
+.t-spoiler::after{content:"🙈 Spoiler. Toque para ver";position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--goiaba-s);border-radius:10px;transition:opacity .3s}
+.t-spoiler.aberto span{filter:none}.t-spoiler.aberto::after{opacity:0}
+.tv-capa{height:170px;border-radius:22px;overflow:hidden}
+.cel .tv-capa{height:130px;border-radius:18px}
+.tv-capa img{width:100%;height:100%}
+.tv-eu{display:flex;align-items:flex-end;gap:14px;margin:-50px 0 0 18px;position:relative}
+.tv-eu .tv-av{width:76px;height:76px;font-size:28px;box-shadow:0 0 0 4px var(--p)}
+.tv-nums{display:flex;gap:10px}
+.tv-nums div{flex:1;background:var(--s);border-radius:16px;padding:10px 12px}
+.tv-nums b{display:block;font-size:20px}
+.tv-fav{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.cel .tv-fav{grid-template-columns:repeat(4,1fr)}
+.tv-fav img{width:100%;aspect-ratio:2/3;border-radius:10px}
+.tv-ficha-fundo{position:absolute;left:0;right:0;top:0;height:240px;overflow:hidden}
+.tv-ficha-fundo img{width:100%;height:100%;opacity:.6}
+.tv-ficha-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 15%,var(--p))}
+.tv-ficha{position:relative;display:flex;gap:20px;align-items:flex-end;padding-top:70px}
+.cel .tv-ficha{padding-top:40px;gap:12px}
+.tv-ficha>img{width:120px;height:180px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);flex:none}
+.cel .tv-ficha>img{width:88px;height:132px}
+.tv-ficha h4{font-size:32px;letter-spacing:-.03em;margin:0}
+.cel .tv-ficha h4{font-size:21px}
+.tv-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+.cel .tv-tiles{grid-template-columns:1fr 1fr;gap:8px}
+.tv-tile{border-radius:18px;padding:11px 13px}
+.tv-tile small{display:block;font-weight:700;letter-spacing:.05em;color:inherit;opacity:.75;font-size:10.5px}
+.tv-tile b{display:block;font-size:15px;margin-top:3px}
+.tv-tile.pisc{background:var(--pisc);color:var(--pisc-t)}.tv-tile.mate{background:var(--mate);color:var(--mate-t)}
+.tv-tile.manga{background:var(--manga);color:var(--manga-t)}.tv-tile.jabu{background:var(--jabu);color:var(--jabu-t)}
+.tv-tog{display:inline-block;width:32px;height:19px;border-radius:99px;background:var(--jabu-t);position:relative;vertical-align:middle;margin-left:4px}
+.tv-tog::after{content:"";position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#fff}
+.tv-caps{display:flex;flex-direction:column;background:var(--s);border-radius:18px;padding:2px 14px;position:relative}
+.tv-cap{display:flex;align-items:center;gap:10px;padding:8px 0}
+.tv-cap+.tv-cap{border-top:1px solid var(--l)}
+.tv-cap i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--l);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px}
+.tv-cap.visto i{background:var(--mate-f);box-shadow:none;color:#fff}
+.tv-toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--t);color:var(--p);padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap;animation:tvEntra .4s var(--mola) both;z-index:5}
+.cel .tv-toast{bottom:12px}
+
+/* fora da demonstração: ícones, peças do bento e a conversa (cores do mapptv) */
+.tc0{background:#C0F2FE;color:#034B58}.tc1{background:#FEE3C0;color:#5B3B00}.tc2{background:#FEDEE7;color:#6B2740}.tc3{background:#D8F1CC;color:#294D0D}.tc4{background:#F1E0FE;color:#533169}
+.tv-peca-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:center}
+.tv-peca-grade figure{margin:0;opacity:0;transform:translateY(12px)}
+.visivel .tv-peca-grade figure{animation:chega .6s var(--mola) both}
+.foto .tv-peca-grade figure{opacity:1;transform:none}
+.tv-peca-grade img{width:100%;aspect-ratio:2/3;border-radius:12px;object-fit:cover;display:block}
+.tv-peca-grade .tv-prog{background:var(--linha)}
+.tv-peca-grade .tv-prog i{background:#80BF59}
+.peca .lin img{width:30px;height:45px;border-radius:6px;object-fit:cover;flex:none}
+.trilho .tv-po{width:120px;aspect-ratio:2/3;border-radius:16px;object-fit:cover;display:block;flex:none;box-shadow:var(--sombra-c)}
+.tv-conversa{max-width:720px;margin:56px auto 0;display:flex;flex-direction:column;gap:12px;text-align:left}
+.tv-conversa .tv-post{background:#1E2229;color:#F0F2F6;border-radius:22px;padding:16px 18px}
+.tv-conversa .tv-post small{color:#A7ABB3;font-size:13px}
+.tv-conversa .tv-av{width:40px;height:40px}
+.tv-conversa .t-spoiler{border:0;background:none;color:inherit;font:inherit;padding:0}
+.tv-conversa .t-spoiler::after{background:#3E212A;color:#FEBCCF}
+.tv-conversa .tv-reac button{background:#13161C;color:#F0F2F6;border:0;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+.tv-conversa .tv-reac button.on{box-shadow:inset 0 0 0 1.5px #07BFDE}
+.tv-conversa .tv-ep{display:flex;gap:14px;align-items:center;background:#7DE2FA;color:#034B58;border-radius:22px;padding:14px}
+.tv-conversa .tv-ep img{width:52px;height:78px;border-radius:10px;object-fit:cover}
+.tv-conversa .tv-ep small{color:#034B58;opacity:.8}
+.tv-conversa .tv-est{color:#E19B1B}
+body[data-visao="tv"] .baia{background:#13161D}
+body[data-visao="tv"] .baia .sobretit{color:#7DE2FA}
+body[data-visao="tv"] .baia .lead{color:#A7ABB3}
+body[data-visao="tv"] .vh-final{background:#7DE2FA;color:#034B58}
+body[data-visao="tv"] .vh-final .lead{color:#034B58}
+:root[data-theme="dark"] body[data-visao="tv"]{--pagina:#13161C;--faixa:#1E2229;--cartao:#1E2229;--cartao2:#1E2229;--seg:#32353D;--knob:#1E2229;--ficha:#32353D;
+  --tx:#F0F2F6;--tx2:#A7ABB3;--linha:#32353D;--roxo-forte:#7DE2FA;--vh-ac:#F0F2F6;--vh-ac-tx:#13161C;--vh-ac2:#034B58;color-scheme:dark}
+:root[data-theme="dark"] body[data-visao="tv"] .sobretit{color:#7DE2FA}
+:root[data-theme="dark"] body[data-visao="tv"] .baia{background:#0b0d11}
+:root[data-theme="dark"] body[data-visao="tv"] .vh h1 em{color:#F0F2F6}
+/* realms no claro: tema B do jogo, couro e pergaminho */
+:root:not([data-theme="dark"]) body[data-visao="realms"]{--rl-tinta:#130c08;--rl-tinta-rgb:19 12 8;--rl-baia:#130c08;--rl-s1:#291b13;--rl-s2:#3c2a1e;--rl-borda:#503a2a;
+  --rl-tx:#f8eedb;--rl-tx2:#d8c6a6;--rl-ouro:#efd8a0;--rl-ouro-rgb:239 216 160;--rl-ouro-hi:#fff6da;--rl-ouro-hi-rgb:255 246 218;--rl-ouro-lo:#a88c58;--rl-ac-tx:#2a1a0c;
+  --rl-final:#ecd9a8;--rl-final-tx:#2a1a0c;--pagina:#1e1410}
+/* ---------- realms: a demonstração usa telas reais do jogo (mesa de teste local), com áreas de toque por cima ---------- */
+.tela-esc>.rlx{position:absolute;left:0;top:0;transform-origin:0 0}
+.rlx{position:relative;overflow:hidden;background:var(--rl-tinta);--tinta:#1a1220;--ouro:var(--rl-ouro)}
+.rlx.pc{width:1100px;height:690px}.rlx.cel{width:360px;height:760px}
+.rlx>img.rl-foto{position:absolute;left:0;top:0;width:100%;height:100%;display:block;animation:rlFoto .45s ease both}
+@keyframes rlFoto{from{opacity:0}to{opacity:1}}
+@keyframes rlEntra{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.rl-hs{position:absolute;z-index:3;border:0;padding:0;background:none;cursor:pointer;border-radius:10px}
+.rl-hs::after{content:"";position:absolute;inset:-3px;border-radius:12px;animation:rlPulsa 2.6s ease-in-out infinite}
+.rl-hs:hover::after,.rl-hs:focus-visible::after{animation:none;box-shadow:0 0 0 3px #ffdb8c,0 0 18px rgba(232,181,74,.5)}
+@keyframes rlPulsa{0%,100%{box-shadow:0 0 0 2px rgba(255,219,140,0)}50%{box-shadow:0 0 0 3px rgba(255,219,140,.8),0 0 18px rgba(232,181,74,.45)}}
+.foto .rl-hs::after{animation:none}
+.rl-toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--tinta);color:var(--rl-tx);border-radius:12px;padding:10px 16px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 1px var(--ouro),0 10px 30px rgba(0,0,0,.4);animation:rlEntra .35s ease both;z-index:9}
+.cel .rl-toast{bottom:12px;white-space:normal;width:86%;text-align:center}
+
+/* realms no site: esteira, bento, baia e a conversa */
+.trilho .rl-tile-e{width:150px;height:150px;border-radius:18px;flex:none;background:var(--rl-s1);box-shadow:inset 0 0 0 2px var(--rl-borda);display:grid;place-items:center;overflow:hidden}
+.trilho .rl-tile-e img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.trilho .rl-tile-e.bon img{width:110px;height:110px}
+.rc0{background:rgb(var(--rl-ouro-rgb) / .18);color:var(--rl-ouro)}.rc1{background:rgba(208,80,60,.18);color:#d0503c}.rc2{background:rgba(90,154,216,.18);color:#5a9ad8}.rc3{background:rgba(63,143,107,.2);color:#3f8f6b}.rc4{background:rgba(176,150,255,.2);color:#b096ff}
+.rl-peca-povos{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px!important;align-content:center}
+.rl-peca-povos figure{margin:0;background:var(--cartao2);border-radius:12px;padding:3px 4px 5px;text-align:center;box-shadow:var(--sombra-in);opacity:0;transform:translateY(12px)}
+.visivel .rl-peca-povos figure,.foto .rl-peca-povos figure{animation:chega .6s var(--mola) both}
+.foto .rl-peca-povos figure{opacity:1;transform:none}
+.rl-peca-povos img{width:42px;height:42px;margin:0 auto;display:block;image-rendering:pixelated}
+.rl-peca-povos figcaption{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.peca .lin.rl-lin{align-items:flex-start;font-size:13px}
+.peca .lin.rl-lin .q{background:rgb(var(--rl-ouro-rgb) / .18);color:var(--rl-ouro)}
+.rl-conversa{max-width:760px;margin:56px auto 0;display:grid;grid-template-columns:1fr;gap:12px;text-align:left}
+.rl-conversa .rl-cena{position:relative;border-radius:22px;overflow:hidden;height:220px;box-shadow:inset 0 0 0 2px var(--rl-borda)}
+.rl-conversa .rl-cena img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.rl-conversa .rl-cena span{position:absolute;left:14px;bottom:12px;background:rgba(23,17,13,.88);color:var(--rl-tx);border-radius:10px;padding:6px 12px;font-family:"Courier New",ui-monospace,monospace;font-weight:700}
+.rl-msg{display:flex;gap:12px;background:var(--rl-s1);color:var(--rl-tx);border-radius:20px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--rl-borda)}
+.rl-msg img{width:44px;height:44px;border-radius:10px;background:var(--rl-borda);image-rendering:pixelated;flex:none}
+.rl-msg .q{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:rgb(var(--rl-ouro-rgb) / .18);flex:none}
+.rl-msg b{font-family:"Courier New",ui-monospace,monospace;color:var(--rl-ouro);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.rl-msg p{margin:3px 0 0}
+.rl-msg[hidden]{display:none}
+.rl-msg.mestre p{font-style:italic}
+.rl-msg.comp b{color:#b096ff}
+.rl-msg.rol{box-shadow:inset 0 0 0 1px var(--rl-ouro)}
+.rl-msg.rol button{margin-top:8px;background:var(--rl-ouro);color:var(--rl-tinta);border:0;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--rl-ouro-lo)}
+.rl-msg .res{font-family:"Courier New",ui-monospace,monospace;font-weight:700;color:var(--rl-ouro-hi)}
+body[data-visao="realms"] .baia{background:var(--rl-baia)}
+body[data-visao="realms"] .baia .sobretit{color:var(--rl-ouro)}
+body[data-visao="realms"] .baia .lead{color:var(--rl-tx2)}
+body[data-visao="realms"] .baia .tit{font-family:"Courier New",ui-monospace,monospace}
+body[data-visao="realms"] :is(.b,.pr,.num){box-shadow:inset 0 0 0 1px var(--linha)}
+body[data-visao="realms"] .sobretit{color:var(--vh-ac)}
+body[data-visao="realms"] .vh-final{background:var(--rl-final);color:var(--rl-final-tx);box-shadow:none}
+body[data-visao="realms"] .vh-final .lead{color:var(--rl-final-tx);opacity:.8}
+body[data-visao="realms"] .vh-final .bt.vh-p{background:var(--rl-final-tx);color:var(--rl-final)}
 </style>
 <noscript><style>.sobe{opacity:1;transform:none}</style></noscript>
 </head>
-<body class="hA">
+<body class="hA" data-visao="mapp">
 
 <header class="nav" id="nav"><div class="miolo">
-  <a class="marca" href="#topo"><svg width="30" height="30" viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="#2B2D31"/><polygon transform="translate(48.6 48.6) scale(.62)" fill="#B096FF" points="16,16 240,16 240,64 131.9,64 195.9,128 131.9,192 240,192 240,240 16,240 128,128"/></svg><span>mapp</span></a>
+  <div class="projetos" role="tablist" aria-label="Escolha o projeto">
+    <button role="tab" data-v="mapp" aria-selected="true"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="#2B2D31"/><polygon transform="translate(48.6 48.6) scale(.62)" fill="#B096FF" points="16,16 240,16 240,64 131.9,64 195.9,128 131.9,192 240,192 240,240 16,240 128,128"/></svg><span>mapp</span></button>
+    <button role="tab" data-v="realms" aria-selected="false"><img src="img/realms.svg" alt=""><span>realms</span></button>
+    <button role="tab" data-v="tv" aria-selected="false"><img src="img/mapptv.svg" alt=""><span>mapptv</span></button>
+  </div>
   <nav><a href="#tudo">O que faz</a><a href="#agente">Agente pessoal</a><a href="#experimente">Experimente</a><a href="#confianca">Seus dados</a><a href="#historia">Como nasceu</a></nav>
-  <a class="bt r entrar" href="https://app.usemapp.tech/" title="O acesso é só para convidados">Entrar <small>só convidados</small></a>
+  <a class="bt r entrar" data-so="mapp" href="https://app.usemapp.tech/" title="O acesso é só para convidados">Entrar <small>só convidados</small></a>
+  <a class="bt r entrar" data-so="realms" href="https://jogo.usemapp.tech/" title="A porta abre só para amigos">Entrar <small>só amigos</small></a>
+  <span class="bt r entrar" data-so="tv" title="O mapptv ainda não está no ar">Em breve <small>só convite</small></span>
   <button class="tema" id="tema" aria-label="Trocar tema claro ou escuro"></button>
 </div></header>
 
-<main>
+<main data-visao-de="mapp">
 <!-- ============ HERO ============ -->
 <section class="hero" id="topo"><div class="miolo">
   <svg class="sig" width="92" height="92" viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="#2B2D31"/><polygon transform="translate(48.6 48.6) scale(.62)" fill="#B096FF" points="16,16 240,16 240,64 131.9,64 195.9,128 131.9,192 240,192 240,240 16,240 128,128"/></svg>
@@ -511,7 +789,7 @@ html.foto{scroll-behavior:auto}.foto .sobe{opacity:1;transform:none}.foto .bolha
   <h2 class="tit sobe">Pequeno no tamanho.<br>Grande no cuidado.</h2>
   <div class="numeros">
     <div class="num sobe"><b data-conta="1000" data-mais="+">0</b><span>testes automáticos conferindo cada mudança</span></div>
-    <div class="num sobe atraso1"><b data-conta="41">0</b><span>testes de ataque rodam antes de cada versão sair</span></div>
+    <div class="num sobe atraso1"><b data-conta="42">0</b><span>testes de ataque rodam antes de cada versão sair</span></div>
     <div class="num sobe atraso2"><b data-conta="256">0</b><span>bits na chave que cifra a sua conta, no disco e nos backups</span></div>
     <div class="num sobe"><b data-conta="0" id="nCaras">0</b><span>caras para o seu agente pessoal</span></div>
     <div class="num sobe atraso1"><b data-conta="5">0</b><span>temas, do claro ao preto, no PC e no celular</span></div>
@@ -561,6 +839,191 @@ html.foto{scroll-behavior:auto}.foto .sobe{opacity:1;transform:none}.foto .bolha
 </div></section>
 </main>
 
+<!-- ============ REALMS (site único, opção B de 29/11/2026: cores do guia de marca do realms, marca/guia.py) ============ -->
+<main data-visao-de="realms" hidden>
+<section class="vh rl-topo"><div class="miolo">
+  <img class="vh-sig px" src="img/realms.svg" alt="" width="96" height="96">
+  <h1>Sua mesa de RPG,<br>sempre <em class="gira" data-gira='["pronta.","aberta.","viva.","à mão."]'><span>pronta.</span></em></h1>
+  <p class="lead">Escolha uma aventura, crie o herói em nove passos e jogue. A IA narra, fala pelos personagens do mundo e conduz as regras. Você diz o que faz e rola o dado. No navegador, no PC e no celular.</p>
+  <div class="botoes"><a class="bt vh-p" href="https://jogo.usemapp.tech/">Entrar na taverna</a><a class="bt o" href="#r-experimente" data-rola>Experimentar aqui</a></div>
+  <div class="palco">
+    <div class="moldura-pc pc-h"><div class="tela-esc" id="rlHeroPc"></div></div>
+    <div class="moldura-cel fone-h"><div class="tela-esc" id="rlHeroCel"></div></div>
+    <div class="bolha b1 on"><span class="emo">🎲</span>Percepção 1d20 + 1 = 15 · sucesso</div>
+    <div class="bolha b2 on"><span class="emo">📜</span>O mestre narra a cena</div>
+    <div class="bolha b3 on"><span class="emo">🛡️</span>Sua vez, Davi</div>
+    <span class="aviso-ex">Telas reais do jogo, numa mesa de teste</span>
+  </div>
+</div></section>
+
+<div class="esteira" aria-hidden="true"><div class="trilho" id="rlT1"></div><div class="trilho volta" id="rlT2"></div></div>
+
+<section class="sec" id="r-jeitos"><div class="miolo">
+  <p class="sobretit sobe">Feito para a mesa</p>
+  <h2 class="tit sobe">O mestre narra.<br>Você decide. <span class="emo">🎲</span></h2>
+  <p class="lead sobe">Tudo o que uma sessão precisa num lugar só: a cena, o mapa, a ficha, os dados e a história que vai sendo escrita enquanto vocês jogam.</p>
+  <div class="bento">
+    <div class="b l4 sobe"><div class="txt"><div class="ic rc0"><span class="emo">📜</span></div>
+      <h3>Um mestre que não cansa.</h3><p>A IA descreve a cena, fala pelos personagens do mundo e responde ao que você faz. Cada lance entra na crônica da campanha.</p></div>
+      <div class="peca" aria-hidden="true" id="rlPecaCronica"></div></div>
+    <div class="b l2 sobe atraso1"><div class="ic rc1"><span class="emo">🎲</span></div>
+      <h3>Dado de verdade.</h3><p>Quem rola é o servidor, e o bônus da ficha já entra na conta.</p>
+      <div class="chips"><span class="chip">1d20 + 5</span><span class="chip">vantagem</span><span class="chip">teste contra a morte</span></div></div>
+    <div class="b l2 sobe"><div class="ic rc2"><span class="emo">🗺️</span></div>
+      <h3>Um mapa por cena.</h3><p>Cada local da aventura tem o seu mapa pintado, com os heróis e as criaturas no lugar e a vez marcada no combate.</p></div>
+    <div class="b l4 sobe atraso1"><div class="txt"><div class="ic rc3"><span class="emo">🧝</span></div>
+      <h3>9 povos, 12 classes.</h3><p>Crie o herói em nove passos, do povo à história, com o boneco em pixel de cada combinação e a ficha somando sozinha ao lado.</p></div>
+      <div class="peca rl-peca-povos" aria-hidden="true" id="rlPecaPovos"></div></div>
+    <div class="b l3 sobe"><div class="ic rc4"><span class="emo">🎙️</span></div>
+      <h3>Câmera e voz na mesa.</h3><p>A chamada vai direto entre os navegadores de quem está jogando. O vídeo e o áudio não passam pelo servidor.</p></div>
+    <div class="b l3 sobe atraso1"><div class="ic rc0"><span class="emo">🍻</span></div>
+      <h3>Sozinho, com amigos ou de mestre.</h3><p>Jogue sozinho com companheiros da IA, chame os amigos com um código, ou conduza você, com um painel do mestre que só você vê.</p></div>
+  </div>
+</div></section>
+
+<section class="sec baia" id="r-mesa"><div class="miolo">
+  <div class="centro">
+    <p class="sobretit sobe">À mesa</p>
+    <h2 class="tit sobe">A história acontece<br>enquanto vocês jogam.</h2>
+    <p class="lead sobe">O mestre descreve, os companheiros da IA agem, você fala e rola o dado. Toque no botão e role você. <span class="emo">👇</span></p>
+  </div>
+  <div class="rl-conversa sobe" id="rlConversa"></div>
+</div></section>
+
+<section class="sec faixa" id="r-experimente"><div class="miolo centro">
+  <p class="sobretit sobe">Experimente</p>
+  <h2 class="tit sobe">Toque e veja por dentro. <span class="emo">👆</span></h2>
+  <p class="lead sobe">São as telas do jogo de verdade, no computador e no celular. Crie um herói, abra a ficha, abra uma mesa como mestre, ou deixe o tour mostrar.</p>
+  <div class="abas sobe" id="rlAbas"><span class="pilula"></span><button class="on" data-modo="pc">💻 No PC</button><button data-modo="cel">📱 No celular</button></div>
+  <div class="vitrine sobe" id="rlVitrine"></div>
+  <div class="controle"><button class="bt" id="rlBtTour">▶ Ver o tour</button><span>Ou toque no que brilha na tela.</span></div>
+</div></section>
+
+<section class="sec"><div class="miolo">
+  <p class="sobretit sobe">Em números</p>
+  <h2 class="tit sobe">Regras de verdade.<br>Conta de cabeça, não.</h2>
+  <div class="numeros">
+    <div class="num sobe"><b data-conta="9">0</b><span>povos, de anão a tiefling</span></div>
+    <div class="num sobe atraso1"><b data-conta="12">0</b><span>classes, de bárbaro a mago</span></div>
+    <div class="num sobe atraso2"><b data-conta="108">0</b><span>bonecos em pixel, um para cada povo e classe</span></div>
+    <div class="num sobe"><b data-conta="3">0</b><span>jeitos de jogar: sozinho, com amigos ou de mestre</span></div>
+    <div class="num sobe atraso1"><b data-conta="6">0</b><span>atributos na ficha, que soma o bônus sozinha</span></div>
+    <div class="num sobe atraso2"><b data-conta="9">0</b><span>passos para criar o herói, do povo à história</span></div>
+  </div>
+</div></section>
+
+<section class="sec faixa"><div class="miolo">
+  <p class="sobretit sobe">Seus dados</p>
+  <h2 class="tit sobe">A mesa é de quem você chama. <span class="emo">🔐</span></h2>
+  <div class="promessas">
+    <div class="pr sobe"><div class="ic rc0"><span class="emo">🗝️</span></div><h3>Só quem está na lista</h3><p>Antes da tela de entrar, o acesso confere o seu e-mail. Só chega ao jogo quem foi chamado.</p></div>
+    <div class="pr sobe atraso1"><div class="ic rc2"><span class="emo">🎟️</span></div><h3>Código sorteado</h3><p>Cada mesa tem um código sorteado pelo gerador seguro do sistema. Não dá para adivinhar a mesa dos outros.</p></div>
+    <div class="pr sobe atraso2"><div class="ic rc4"><span class="emo">✨</span></div><h3>O que a IA vê</h3><p>Para narrar, o texto da aventura e o que acontece na mesa vão para o modelo de IA. O vídeo e o áudio da chamada, não.</p></div>
+  </div>
+</div></section>
+
+<section class="sec faixa" style="padding-top:0"><div class="miolo">
+  <div class="vh-final sobe">
+    <h2 class="tit">Por enquanto, só para amigos.</h2>
+    <p class="lead">A porta da taverna abre só para quem está na lista.</p>
+    <div class="botoes" style="margin-top:30px"><a class="bt vh-p" href="https://jogo.usemapp.tech/">Entrar na taverna</a></div>
+  </div>
+  <footer class="rodape"><span>realms · RPG de mesa com mestre IA</span><span>·</span><span>Inclui material do System Reference Document 5.1 (SRD 5.1), da Wizards of the Coast LLC, sob a licença CC BY 4.0.</span></footer>
+</div></section>
+</main>
+
+<!-- ============ MAPPTV (site único: cores do guia de marca do mapptv, web/css/tokens.css; séries e pôsteres INVENTADOS) ============ -->
+<main data-visao-de="tv" hidden>
+<section class="vh tv-topo"><div class="miolo">
+  <img class="vh-sig" src="img/mapptv.svg" width="92" height="92" alt="">
+  <h1>Tudo que tem episódio,<br>num lugar <em class="gira" data-gira='["só.","seu.","sem spoiler."]'><span>só.</span></em></h1>
+  <p class="lead">Séries, animes, novelas, doramas e desenhos. Marque o que viu, veja o que sai na semana e converse sem levar spoiler.</p>
+  <div class="botoes"><span class="bt vh-p">Em breve · só por convite</span><a class="bt o" href="#t-experimente" data-rola>Experimentar aqui</a></div>
+  <div class="palco">
+    <div class="moldura-pc pc-h"><div class="tela-esc" id="tvHeroPc"></div></div>
+    <div class="moldura-cel fone-h"><div class="tela-esc" id="tvHeroCel"></div></div>
+    <div class="bolha b1 on"><span class="emo">📅</span>Vale Tudo hoje às 21h20</div>
+    <div class="bolha b2 on"><span class="emo">✅</span>T2 · E4 marcado como visto</div>
+    <div class="bolha b3 on"><span class="emo">🙈</span>Spoiler coberto até você tocar</div>
+    <span class="aviso-ex">Demonstração: séries reais, pessoas e horários inventados</span>
+  </div>
+</div></section>
+
+<div class="esteira" aria-hidden="true"><div class="trilho" id="tvT1"></div><div class="trilho volta" id="tvT2"></div></div>
+
+<section class="sec" id="t-feito"><div class="miolo">
+  <p class="sobretit sobe">Feito para quem acompanha</p>
+  <h2 class="tit sobe">Você sabe onde parou.<br>O mapptv também. <span class="emo">📺</span></h2>
+  <p class="lead sobe">Tudo o que você assiste num lugar só: o próximo episódio, o que sai na semana, a sua lista e o que os amigos estão vendo.</p>
+  <div class="bento">
+    <div class="b l4 sobe"><div class="txt"><div class="ic tc0"><span class="emo">▶️</span></div>
+      <h3>O próximo episódio, sempre à mão.</h3><p>Marcou o que viu, a tela Hoje mostra a próxima série para continuar e quantos faltam para ficar em dia.</p></div>
+      <div class="peca" aria-hidden="true" id="tvPecaHoje"></div></div>
+    <div class="b l2 sobe atraso1"><div class="ic tc1"><span class="emo">📅</span></div>
+      <h3>O que sai na semana.</h3><p>Um calendário com os episódios das séries que você assiste, no horário de Brasília quando há horário.</p>
+      <div class="chips"><span class="chip">seg · Frieren 12h</span><span class="chip">qua · The Boys 4h</span><span class="chip">sex · Vale Tudo 21h20</span></div></div>
+    <div class="b l2 sobe"><div class="ic tc2"><span class="emo">🙈</span></div>
+      <h3>Sem spoiler.</h3><p>Comentário marcado como spoiler fica coberto. Só abre se você tocar.</p></div>
+    <div class="b l4 sobe atraso1"><div class="txt"><div class="ic tc3"><span class="emo">🗂️</span></div>
+      <h3>A sua lista, organizada.</h3><p>Assistindo, ver depois, em dia, terminei ou parei. Cada série com o seu progresso, a sua nota de meia em meia estrela e onde assistir.</p></div>
+      <div class="peca tv-peca-grade" aria-hidden="true" id="tvPecaLista"></div></div>
+    <div class="b l3 sobe"><div class="ic tc4"><span class="emo">📺</span></div>
+      <h3>Novela também.</h3><p>Com “estou acompanhando”, o que já foi ao ar conta como visto. Você entra no meio da novela sem marcar capítulo por capítulo.</p></div>
+    <div class="b l3 sobe atraso1"><div class="ic tc0"><span class="emo">✨</span></div>
+      <h3>Não sabe o que ver?</h3><p>Escreva o que está com vontade e a ajuda da IA sugere séries do catálogo. É opcional e só liga se você quiser.</p></div>
+  </div>
+</div></section>
+
+<section class="sec baia" id="t-gente"><div class="miolo">
+  <div class="centro">
+    <p class="sobretit sobe">Gente</p>
+    <h2 class="tit sobe">Comente cada episódio.<br>Sem estragar o de ninguém.</h2>
+    <p class="lead sobe">Veja o que os amigos estão assistindo, curta os comentários e conte como foi o episódio que você acabou de ver. <span class="emo">👇</span></p>
+  </div>
+  <div class="tv-conversa sobe" id="tvConversa"></div>
+</div></section>
+
+<section class="sec faixa" id="t-experimente"><div class="miolo centro">
+  <p class="sobretit sobe">Experimente</p>
+  <h2 class="tit sobe">Toque e veja por dentro. <span class="emo">👆</span></h2>
+  <p class="lead sobe">O mesmo app no computador e no celular. Clique nas abas, abra uma série, tire a capa do spoiler, ou deixe o tour mostrar.</p>
+  <div class="abas sobe" id="tvAbas"><span class="pilula"></span><button class="on" data-modo="pc">💻 No PC</button><button data-modo="cel">📱 No celular</button></div>
+  <div class="vitrine sobe" id="tvVitrine"></div>
+  <div class="controle"><button class="bt" id="tvBtTour">▶ Ver o tour</button><span>Ou clique em qualquer aba.</span></div>
+</div></section>
+
+<section class="sec"><div class="miolo">
+  <p class="sobretit sobe">Em números</p>
+  <h2 class="tit sobe">Tudo que tem episódio.<br>Filme, não.</h2>
+  <div class="numeros">
+    <div class="num sobe"><b data-conta="5">0</b><span>tipos: séries, animes, novelas, doramas e desenhos</span></div>
+    <div class="num sobe atraso1"><b data-conta="5">0</b><span>estados na sua lista: assistindo, ver depois, em dia, terminei e parei</span></div>
+    <div class="num sobe atraso2"><b data-conta="5">0</b><span>reações por episódio: chorei, surtei, passado, que ódio e morri</span></div>
+    <div class="num sobe"><b data-conta="10">0</b><span>notas possíveis, de meia a cinco estrelas</span></div>
+    <div class="num sobe atraso1"><b data-conta="7">0</b><span>dias no calendário, no horário de Brasília</span></div>
+    <div class="num sobe atraso2"><b data-conta="0">0</b><span>filmes. É só o que tem episódio.</span></div>
+  </div>
+</div></section>
+
+<section class="sec faixa"><div class="miolo">
+  <p class="sobretit sobe">Seus dados</p>
+  <h2 class="tit sobe">O que você vê é seu. <span class="emo">🔐</span></h2>
+  <div class="promessas">
+    <div class="pr sobe"><div class="ic tc0"><span class="emo">🔒</span></div><h3>Perfil privado, se quiser</h3><p>Você escolhe se o seu perfil é aberto ou só seu.</p></div>
+    <div class="pr sobe atraso1"><div class="ic tc1"><span class="emo">🙈</span></div><h3>Spoiler é coberto</h3><p>Comentário marcado como spoiler só abre quando você toca nele.</p></div>
+    <div class="pr sobe atraso2"><div class="ic tc2"><span class="emo">✨</span></div><h3>IA só com o seu ok</h3><p>A ajuda da IA vem desligada. Antes da primeira vez, o mapptv mostra o que vai mandar e pergunta.</p></div>
+  </div>
+</div></section>
+
+<section class="sec faixa" style="padding-top:0"><div class="miolo">
+  <div class="vh-final sobe">
+    <h2 class="tit">Chega em breve.</h2>
+    <p class="lead">O mapptv ainda não está no ar. Quando abrir, vai ser só por convite.</p>
+  </div>
+  <footer class="rodape"><span>mapptv · tudo que tem episódio</span><span>·</span><span>Pôsteres e dados das séries: TMDB. Este site não é endossado nem certificado pelo TMDB.</span></footer>
+</div></section>
+</main>
+
 <script>
 const AGENTES = {"droide": ["Droide", "<g transform=\"translate(-.78 -1.35) rotate(-12 12 12)\"><path d=\"M7 10a5 5 0 0 1 10 0\"/><rect x=\"9.2\" y=\"6\" width=\"2.6\" height=\"2.4\" rx=\".6\"/><path d=\"M14.2 8.2h.01\"/><path d=\"M7 10h10v8.5H7z\"/><path d=\"M7 12.2h10\"/><path d=\"M12.5 13.5l2.4 6.3\"/><path d=\"M13 20.5h4.4M5.5 20.5h3.2M7 18.5v2\"/></g>"], "alienigena": ["Alienígena", "<path d=\"M12 3.5c4.5 0 7 3 7 7 0 4-3 8-7 10-4-2-7-6-7-10 0-4 2.5-7 7-7z\"/><path d=\"M8 10.5c1.8.1 2.9 1 3.1 2.3-1.7.1-2.9-.6-3.1-2.3z\"/><path d=\"M16 10.5c-1.8.1-2.9 1-3.1 2.3 1.7.1 2.9-.6 3.1-2.3z\"/><path d=\"M10.5 17h3\"/>"], "fantasma": ["Fantasma", "<path d=\"M6 20.5V11a6 6 0 0 1 12 0v9.5l-2-1.7-2 1.7-2-1.7-2 1.7-2-1.7z\"/><path d=\"M10.8 14.2h2.4\"/><path d=\"M9.5 10.8h.01\"/><path d=\"M14.5 10.8h.01\"/>"], "gato": ["Gato", "<path d=\"M5 9V4l4 2.6a8 8 0 0 1 6 0L19 4v5c1 1 1.5 2.5 1.5 4 0 3.5-3.5 6.2-8.5 6.2S3.5 16.5 3.5 13c0-1.5.5-3 1.5-4z\"/><path d=\"M11.2 14.2l.8.7.8-.7\"/><path d=\"M3 14.5l3.5.4M21 14.5l-3.5.4M3.6 16.6l3.2-.6M20.4 16.6l-3.2-.6\"/><path d=\"M9 11.5h.01\"/><path d=\"M15 11.5h.01\"/>"], "cachorro": ["Cachorro", "<path d=\"M8 5h8c1.5 1 2 3 2 5v3c0 3.5-2.5 6-6 6s-6-2.5-6-6v-3c0-2 .5-4 2-5z\"/><path d=\"M8 5C5.5 5 4 8 4.5 12l2 .5M16 5c2.5 0 4 3 3.5 7l-2 .5\"/><path d=\"M10.5 13.3h3l-1.5 1.8z\"/><path d=\"M12 15.1v1.3M10 16.9c1 .8 3 .8 4 0\"/><path d=\"M9.5 10.6h.01\"/><path d=\"M14.5 10.6h.01\"/>"], "coelho": ["Coelho", "<path d=\"M8.8 9.4C7.2 5.6 7 2 8.8 2.2c1.6.2 2 4 1.6 7.2M15.2 9.4c1.6-3.8 1.8-7.4 0-7.2-1.6.2-2 4-1.6 7.2\"/><path d=\"M7 14.2a5 5 0 0 1 10 0c0 3.6-2 6-5 6s-5-2.4-5-6z\"/><path d=\"M11.1 15.3h1.8l-.9 1z\"/><path d=\"M12 16.3v1M10.8 17.6c.5.5 1.9.5 2.4 0\"/><path d=\"M11 18.6v1.6h2v-1.6\"/><path d=\"M9.9 13.6h.01\"/><path d=\"M14.1 13.6h.01\"/>"], "urso": ["Urso", "<path d=\"M5.800 8.600a2.500 2.500 0 1 1 3.400-3.100M18.200 8.600a2.500 2.500 0 1 0-3.400-3.100\"/><path d=\"M12 5.500c-3.900 0-6.800 2.700-6.800 6.700s2.900 7 6.800 7 6.800-3 6.800-7-2.900-6.700-6.800-6.700z\"/><path d=\"M12 12.300c-2 0-3.200 1.200-3.200 2.600s1.200 2.400 3.200 2.400 3.200-1 3.200-2.400-1.200-2.600-3.200-2.600z\"/><path d=\"M11 13.500h2l-1 1.100z\"/><path d=\"M12 14.600v1M10.800 16.100c.5.4 1.900.4 2.400 0\"/><path d=\"M9.4 10.3h.01\"/><path d=\"M14.6 10.3h.01\"/>"], "pinguim": ["Pinguim", "<path d=\"M12 3c-3.500 0-5.500 3-5.500 7v5c0 3.500 2.500 6 5.500 6s5.500-2.500 5.500-6v-5c0-4-2-7-5.500-7z\"/><path d=\"M12 10.800c-2.200 0-3.500 1.400-3.500 3.700v1c0 2 1.500 3.800 3.500 3.800s3.500-1.800 3.500-3.800v-1c0-2.300-1.300-3.700-3.500-3.700z\"/><path d=\"M10.700 8l1.300 1.600L13.300 8z\"/><path d=\"M6.500 11.500c-2 1.500-2.500 3.500-2 5.500M17.500 11.500c2 1.500 2.500 3.500 2 5.500\"/><path d=\"M9 21.200l-1.600.8M15 21.200l1.600.8\"/><path d=\"M10 6.2h.01\"/><path d=\"M14 6.2h.01\"/>"], "macaco": ["Macaco", "<path d=\"M12 4.500a6 6 0 0 0-6 6V13c0 3.500 2.500 6 6 6s6-2.500 6-6v-2.500a6 6 0 0 0-6-6z\"/><path d=\"M6 9.500a2.200 2.200 0 1 0 0 4.400M18 9.500a2.200 2.200 0 1 1 0 4.400\"/><path d=\"M8.800 10.600c.8-1 2-1 3.200 0 1.200-1 2.400-1 3.200 0 .8 1.800-.4 3.600-1.500 4.400-.7.5-1.200 1.200-1.700 1.800-.5-.6-1-1.300-1.700-1.800-1.100-.8-2.300-2.600-1.500-4.400z\"/><path d=\"M10.800 16.300c.8.5 1.600.5 2.400 0\"/><path d=\"M10.5 11.6h.01\"/><path d=\"M13.5 11.6h.01\"/><path d=\"M11.4 14.1h.01\"/><path d=\"M12.6 14.1h.01\"/>"], "mago": ["Mago", "<path d=\"M12 2.5L7 10.5h10z\"/><path d=\"M5 10.5h14\"/><path d=\"M8.2 10.5v3c0 4 1.7 6.7 3.8 7.7 2.1-1 3.8-3.7 3.8-7.7v-3\"/><path d=\"M9.5 15c1-.8 4-.8 5 0\"/><path d=\"M12 6.5v.01\"/><path d=\"M10.2 12.6h.01\"/><path d=\"M13.8 12.6h.01\"/>"], "samurai": ["Samurai", "<path d=\"M7 12.2V10c0-3 2-4.8 5-4.8s5 1.8 5 4.8v2.2c0 3.2-2.2 5.6-5 5.6s-5-2.4-5-5.6z\"/><path d=\"M12 3.2a1.3 1.3 0 1 0 0 .01\"/><path d=\"M12 4.5v.7\"/><path d=\"M7 9.4h10\"/><path d=\"M9 12.4l1.5.5M15 12.4l-1.5.5\"/><path d=\"M10 15.3c1.2-.5 2.8-.5 4 0\"/><path d=\"M5 21l7-4.3 7 4.3\"/>"], "viking": ["Viking", "<path d=\"M7 10a5 5 0 0 1 10 0z\"/><path d=\"M7 8.4C4.4 8.3 3 6.4 3.2 3.6c1.5 1.4 2.8 2.400 3.800 3M17 8.4c2.6-.1 4-2 3.800-4.800-1.500 1.400-2.800 2.400-3.800 3\"/><path d=\"M12 10v3\"/><path d=\"M7.800 10v3c0 2 1.200 3.200 2.200 3.800M16.200 10v3c0 2-1.200 3.200-2.200 3.800\"/><path d=\"M8.600 15c.8 3.600 1.800 5.400 3.400 6.500 1.600-1.100 2.600-2.900 3.400-6.500\"/><path d=\"M10.300 14.200c1-.5 2.400-.5 3.400 0\"/><path d=\"M10 12h.01\"/><path d=\"M14 12h.01\"/>"], "cowboy": ["Cowboy", "<path d=\"M8 9.400V6.800c0-1.400 1.500-2.200 4-2.200s4 .8 4 2.200v2.600\"/><path d=\"M10 4.800c.7.7 3.300.7 4 0\"/><path d=\"M2.800 9.400c1.600 2 4.800 2.300 9.200 2.300s7.600-.3 9.200-2.300\"/><path d=\"M8.400 11.700v1.800a3.600 3.600 0 0 0 7.200 0v-1.800\"/><path d=\"M10.600 15c.9.6 2 .6 2.800 0\"/><path d=\"M7.800 17.500l4.200 3 4.200-3\"/><path d=\"M10.3 13h.01\"/><path d=\"M13.7 13h.01\"/>"], "rei": ["Rei", "<path d=\"M7.500 8.600L6.500 3.600l3.300 2.600L12 2.800l2.200 3.400 3.300-2.600-1 5z\"/><path d=\"M7.800 9.800v3.400c0 3.200 1.800 5.400 4.200 6.700 2.400-1.300 4.200-3.500 4.200-6.700V9.800\"/><path d=\"M9.400 14.500c1.300-.9 4-.9 5.200 0\"/><path d=\"M10.500 17c.9.5 2.100.5 3 0\"/><path d=\"M10.2 12.2h.01\"/><path d=\"M13.8 12.2h.01\"/>"], "fada": ["Fada", "<path d=\"M12 6a3.4 3.4 0 1 0 0 6.8A3.4 3.4 0 0 0 12 6z\"/><path d=\"M8.8 11.5C5 9 3.2 12.4 4.8 16.2c1.4 2 3 2 4.6.2M15.2 11.5c3.8-2.5 5.6.9 4 4.7-1.4 2-3 2-4.6.2\"/><path d=\"M10.6 13.8v5.5l1.4 1.5 1.4-1.5v-5.5\"/><path d=\"M18 3.2v3M16.5 4.7h3\"/><path d=\"M11 9.3h.01\"/><path d=\"M13 9.3h.01\"/>"], "unicornio": ["Unicórnio", "<path d=\"M7.5 20.5c0-4.5.8-7.6 2.7-9.6l-1.4-4 2.6 1.4c1.7-.4 3.6.3 5 2l2.2 3.4c.4.7 0 1.4-.8 1.4h-2.1l-1.2 1.2c-.8.9-1.1 2-1.1 3.5v1.7\"/><path d=\"M11.6 5.4L14.2 1l.7 5\"/><path d=\"M8.8 8.4c-2.3 1-3.2 4.2-2.2 8.4M10.2 6.6C8 7.6 6.4 10.2 6.8 14\"/><path d=\"M17.8 12.6l.01 0\"/><path d=\"M15.2 10.4h.01\"/>"], "bruxa": ["Bruxa", "<path d=\"M8.4 10C9.8 7.4 10.6 5.2 11.4 2.5c1 1 1.9 2.2 3 3.4.4 1.5.5 2.7.5 4.1\"/><path d=\"M3.6 10.6h16.8\"/><path d=\"M8.7 8.4h6.4\"/><path d=\"M7.6 11.6v1.6c0 3 2 5 4.4 5.4 2.4-.4 4.4-2.4 4.4-5.4v-1.6\"/><path d=\"M12 12.8l-1 2.4h1.7\"/><path d=\"M7.2 13C5.6 14.6 5.2 17.6 6.2 20.4M16.8 13c1.6 1.6 2 4.6 1 7.4\"/><path d=\"M10.6 16.6c.8.5 1.9.5 2.8 0\"/><path d=\"M10 12.4h.01\"/><path d=\"M14 12.4h.01\"/>"], "elfa": ["Elfa", "<path d=\"M12 4.6a4.6 4.6 0 0 0-4.6 4.6v3.6a4.6 4.6 0 0 0 9.2 0V9.2A4.6 4.6 0 0 0 12 4.6z\"/><path d=\"M7.4 10.2L2.2 7.4l4.4 7.2M16.6 10.2l5.2-2.8-4.4 7.2\"/><path d=\"M7.6 8.6c1.4-1.5 2.8-2.2 4.4-2.2s3 .7 4.4 2.2\"/><path d=\"M12 6.4v1.7\"/><path d=\"M10.6 15.4c.9.6 2.1.6 2.9 0\"/><path d=\"M7.4 13c-1.6 2-1.8 4.8-.8 7.4M16.6 13c1.6 2 1.8 4.8.8 7.4\"/><path d=\"M10 12h.01\"/><path d=\"M14 12h.01\"/>"], "princesa": ["Princesa", "<path d=\"M12 6.500a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400z\"/><path d=\"M9.200 6.200l.9-2.400 1.900 1.700 1.900-1.700.9 2.400\"/><path d=\"M7.900 10.200c-2.200 2.600-2.200 7-.6 10M16.100 10.200c2.200 2.600 2.200 7 .6 10\"/><path d=\"M10.600 13.200c.8.600 1.900.6 2.800 0\"/><path d=\"M12 4.600v.01\"/><path d=\"M10.4 10.8h.01\"/><path d=\"M13.6 10.8h.01\"/>"], "cientista": ["Cientista", "<path d=\"M12 4.600a4.800 4.800 0 0 0-4.800 4.800V12a4.800 4.800 0 0 0 9.600 0V9.400A4.800 4.800 0 0 0 12 4.600z\"/><path d=\"M7.400 7.700C5.400 7 5 5 6.200 3.800M16.600 7.700c2-.7 2.400-2.700 1.200-3.900M12 4.600V2.500\"/><path d=\"M9.800 9.600a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600zM14.200 9.600a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600z\"/><path d=\"M11.600 11.400h.8\"/><path d=\"M10.700 15.200c.8.500 1.800.5 2.600 0\"/><path d=\"M4.500 21l2.200-4.400 5.300 2.400 5.300-2.400 2.200 4.400\"/>"]};
 const ICONES = {"dash": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"7.5\" height=\"9\" rx=\"2\"/><rect x=\"13.5\" y=\"3\" width=\"7.5\" height=\"5.5\" rx=\"2\"/><rect x=\"13.5\" y=\"12\" width=\"7.5\" height=\"9\" rx=\"2\"/><rect x=\"3\" y=\"15.5\" width=\"7.5\" height=\"5.5\" rx=\"2\"/></svg>", "config": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "mais": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\"/></svg>", "agenda": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"15\" rx=\"3\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><circle cx=\"12\" cy=\"15\" r=\"2.200\"/></svg>", "casa": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-6h4v6\"/></svg>", "cartao": "<svg viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3\"/><path d=\"M2.5 10h19M6.5 15h4\"/></svg>", "email": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M4 7l8 6 8-6\"/></svg>", "pessoa": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 3.600-6.500 8-6.500s8 2.500 8 6.500\"/></svg>", "coracao": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z\"/></svg>", "jornal": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z\"/><path d=\"M17 9h3v10a2 2 0 0 1-2 2\"/><path d=\"M8 9h5M8 13h5M8 17h3\"/></svg>", "sol": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4.200\"/><path d=\"M12 2.500v2M12 19.500v2M4.600 4.600l1.400 1.400M18 18l1.400 1.400M2.500 12h2M19.500 12h2M4.600 19.400L6 18M18 6l1.400-1.400\"/></svg>", "lua": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z\"/></svg>", "sol-nuvem": "<svg viewBox=\"0 0 24 24\"><circle class=\"cheio\" cx=\"8\" cy=\"8\" r=\"3.300\"/><path d=\"M8 3.500v1.300M3.500 8h1.300M4.800 4.800l.9.9M11.200 4.800l-.9.9\"/><path d=\"M5.300 10.600A3.300 3.300 0 0 1 11 7.600\"/><path d=\"M8.500 20a4 4 0 0 1-.4-8 5.300 5.300 0 0 1 10.200 1.600A3.300 3.300 0 0 1 17.800 20z\"/></svg>", "carrinho": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 4h2.5l2.200 10.500a1.500 1.500 0 0 0 1.500 1.200h8.300a1.500 1.500 0 0 0 1.500-1.100L21 8H6.300\"/><circle cx=\"10\" cy=\"19.500\" r=\"1.300\"/><circle cx=\"17\" cy=\"19.500\" r=\"1.300\"/></svg>", "local": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.500\" r=\"2.500\"/></svg>"};
@@ -588,6 +1051,11 @@ document.getElementById("t2").innerHTML = f2 + f2;
 const palavras = ["só.", "seu.", "leve.", "lindo."];
 let pi = 0;
 if (!QUIETO) setInterval(() => { pi = (pi + 1) % palavras.length; document.getElementById("gira").innerHTML = `<span>${palavras[pi]}</span>`; }, 2400);
+/* realms e mapptv: a mesma ideia, com as palavras de cada um */
+document.querySelectorAll("[data-gira]").forEach(el => {
+  const ps = JSON.parse(el.dataset.gira); let i = 0;
+  if (!QUIETO) setInterval(() => { i = (i + 1) % ps.length; el.innerHTML = `<span>${ps[i]}</span>`; }, 2400);
+});
 
 /* =====================================================================================
    O APP DE DEMONSTRAÇÃO. Tudo aqui é inventado: valores, lugares, compromissos, manchetes.
@@ -839,6 +1307,317 @@ async function conversa() {
   }
 }
 
+/* ---------- mapptv: o app de demonstração, com pôsteres reais (TMDB) e pessoas inventadas ---------- */
+const PO = n => `img/tv/${n}.jpg`;
+const TV_GENTE = { Bia: "#F8C885", Caio: "#7DE2FA", Duda: "#FEBCCF", Léo: "#B5E09E", Nina: "#E4C1FF" };
+const tvAv = n => `<span class="tv-av" style="background:${TV_GENTE[n]}">${n[0]}</span>`;
+const TV_LISTA = {
+  assistindo: [["the-last-of-us", "The Last of Us", 57], ["frieren", "Frieren", 64], ["vale-tudo", "Vale Tudo", 71], ["the-boys", "The Boys", 80], ["pousando-no-amor", "Pousando no Amor", 38], ["bluey", "Bluey", 45], ["one-piece", "One Piece", 22]],
+  quero: [["ruptura", "Ruptura", 0], ["o-urso", "O Urso", 0], ["arcane", "Arcane", 0], ["uma-advogada-extraordinaria", "Uma Advogada Extraordinária", 0], ["jujutsu-kaisen", "Jujutsu Kaisen", 0], ["a-casa-do-dragao", "A Casa do Dragão", 0]],
+  terminei: [["stranger-things", "Stranger Things", 100], ["round-6", "Round 6", 100], ["wandinha", "Wandinha", 100], ["avenida-brasil", "Avenida Brasil", 100], ["hora-de-aventura", "Hora de Aventura", 100], ["mania-de-voce", "Mania de Você", 100]],
+};
+const TV_TELAS = {
+  hoje(c, st) {
+    const ep = st.ep, cont = `<div class="tv-cont"><img src="${PO("the-last-of-us")}" alt=""><div><small>CONTINUAR</small><h4>The Last of Us</h4>
+      <div>T2 · E${ep} · faltam ${7 - ep + 1} para ficar em dia</div><div class="tv-barrinha"><i style="width:${Math.round((ep - 1) / 7 * 100)}%"></i></div>
+      <button class="tv-vi" data-vi>Vi ✓</button></div></div>`;
+    const dias = [["seg", 23, 1], ["ter", 24, 0], ["qua", 25, 1], ["qui", 26, 0], ["sex", 27, 1, 1], ["sáb", 28, 1], ["dom", 29, 0]];
+    const semana = `<div class="tv-card"><p class="tv-tit">Esta semana</p><div class="tv-semana">${dias.map(([d, n, t, h]) => `<div class="tv-dia${t ? " tem" : ""}${h ? " hoje" : ""}">${d}<b>${n}</b><i></i></div>`).join("")}</div></div>`;
+    const sai = `<div class="tv-card"><p class="tv-tit">Sai hoje</p>
+      <button class="tv-lin" data-ficha><img src="${PO("vale-tudo")}" alt=""><div><b>Vale Tudo</b><small>Capítulo 152 · Globo</small></div><span class="hr">21h20</span></button>
+      <div class="tv-lin"><img src="${PO("frieren")}" alt=""><div><b>Frieren</b><small>T2 · E8 · Crunchyroll</small></div><span class="hr">12h00</span></div>
+      ${c ? "" : `<div class="tv-lin"><img src="${PO("bluey")}" alt=""><div><b>Bluey</b><small>T3 · E40 · Disney+</small></div><span class="hr">16h00</span></div>`}</div>`;
+    const pops = `<div class="tv-card"><p class="tv-tit">Populares no Brasil</p><div class="tv-pops">${["ruptura", "a-casa-do-dragao", "wandinha", "round-6", "o-urso"].map(n => `<button data-ficha><img src="${PO(n)}" alt=""></button>`).join("")}</div></div>`;
+    return c ? cont + semana + sai : `<div class="tv-cols"><div class="tv-pilha">${cont}${sai}</div><div class="tv-pilha">${semana}${pops}</div></div>`;
+  },
+  minhas(c, st) {
+    const abas = [["assistindo","Assistindo"], ["quero","Quero ver"], ["terminei","Terminei"]];
+    const l = TV_LISTA[st.lista].slice(0, c ? 9 : 14);
+    return `<div class="tv-seg">${abas.map(([k, n]) => `<button class="${k === st.lista ? "on" : ""}" data-lista="${k}">${n}</button>`).join("")}</div>
+      <div class="tv-grade">${l.map(([s, n, p]) => `<figure><img src="${PO(s)}" alt=""><figcaption>${n}</figcaption>${st.lista === "quero" ? "" : `<div class="tv-prog"><i style="width:${p}%"></i></div>`}</figure>`).join("")}</div>`;
+  },
+  gente(c, st) {
+    const posts = [
+      ["Caio", "terminou", "ruptura", "Ruptura · T2", "★★★★½", "Que final de temporada. Preciso falar com alguém sobre isso agora.", 0],
+      ["Duda", "comentou", "the-last-of-us", "The Last of Us · T2 · E2", "", "Eu não estava pronta para esse episódio. Ninguém estava.", 1],
+      ["Léo", "começou", "frieren", "Frieren", "", "Me disseram que é o anime mais bonito dos últimos anos. Vamos ver.", 0],
+      ["Nina", "deu nota", "pousando-no-amor", "Pousando no Amor", "★★★★★", "Chorei no último episódio e choraria de novo.", 0],
+    ].slice(0, c ? 3 : 4);
+    return `<p class="tv-tit">O que a sua gente está vendo</p><div class="tv-feed">${posts.map(([q, v, s, alvo, nota, txt, sp], i) => `<div class="tv-post">${tvAv(q)}<div>
+      <b>${q}</b> <small>${v} · há ${[12, 40, 2, 5][i]}${i < 2 ? " min" : " h"}</small>
+      <div class="alvo"><img src="${PO(s)}" alt=""><div><b>${alvo}</b>${nota ? ` <span class="tv-est">${nota}</span>` : ""}</div></div>
+      ${sp ? `<div class="t-spoiler" data-spoiler><span>${txt}</span></div>` : `<p>${txt}</p>`}
+      <div class="tv-reac"><button data-reage>😭 ${[3, 18, 1, 9][i]}</button><button data-reage>🔥 ${[7, 4, 2, 12][i]}</button></div></div></div>`).join("")}</div>`;
+  },
+  perfil(c) {
+    return `<div class="tv-capa"><img src="${PO("fundo-stranger-things")}" alt=""></div>
+      <div class="tv-eu">${tvAv("Bia")}<div><b style="font-size:20px">Bia</b><br><small>perfil aberto · 42 seguindo</small></div></div>
+      <div class="tv-nums"><div><b>38</b><small>séries</small></div><div><b>1.204</b><small>episódios</small></div><div><b>27 d</b><small>de tela</small></div></div>
+      <div class="tv-card"><p class="tv-tit">Favoritas</p><div class="tv-fav">${["stranger-things", "avenida-brasil", "frieren", "pousando-no-amor", "arcane", "hora-de-aventura", "o-urso", "round-6"].slice(0, c ? 4 : 8).map(n => `<figure><img src="${PO(n)}" alt=""></figure>`).join("")}</div></div>`;
+  },
+  ficha(c, st) {
+    const caps = [[149, "ontem"], [150, "ontem"], [151, "hoje"], [152, "hoje, 21h20"]].map(([n, q], i) => `<div class="tv-cap${i < 2 || st.cap151 && i === 2 ? " visto" : ""}"${i === 2 ? " data-cap" : ""}><i>${i < 2 || st.cap151 && i === 2 ? "✓" : ""}</i><div><b>Capítulo ${n}</b><br><small>${q}</small></div></div>`).join("");
+    return `<div class="tv-ficha-fundo"><img src="${PO("fundo-vale-tudo")}" alt=""></div>
+      <div class="tv-ficha"><img src="${PO("vale-tudo")}" alt=""><div><small>NOVELA · BRASIL · GLOBO</small><h4>Vale Tudo</h4><small>Assistindo desde o capítulo 120</small></div></div>
+      <div class="tv-tiles"><div class="tv-tile pisc"><small>PRÓXIMO</small><b>Capítulo ${st.cap151 ? 152 : 151}</b></div><div class="tv-tile mate"><small>PROGRESSO</small><b>${st.cap151 ? 151 : 150} capítulos</b></div>
+      <div class="tv-tile manga"><small>SUA NOTA</small><b>★★★★☆</b></div><div class="tv-tile jabu"><small>ESTOU ACOMPANHANDO</small><b>Ligado <span class="tv-tog"></span></b></div></div>
+      <div class="tv-caps">${caps}</div>`;
+  },
+};
+class TvApp {
+  constructor(caixa, modo) {
+    this.caixa = caixa; this.modo = modo; this.tela = "hoje"; this.tour = null;
+    this.st = { ep: 4, lista: "assistindo", cap151: false };
+    const d = document.createElement("div"); d.className = "tvd " + modo; this.d = d;
+    const abas = [["hoje", "Hoje", "🏠"], ["minhas", "Minhas", "🗂️"], ["gente", "Gente", "💬"], ["perfil", "Perfil", "🙂"]];
+    const logo = `<span class="tv-logo">mapp<i>tv</i></span>`;
+    d.innerHTML = modo === "pc"
+      ? `<header class="tv-barra">${logo}<nav class="tv-abas">${abas.map(([k, n]) => `<button class="tv-aba" data-ir="${k}">${n}</button>`).join("")}</nav><span class="tv-busca">🔎 Buscar série, novela, anime…</span></header><section class="tv-corpo"></section>`
+      : `<header class="tv-topo-cel">${logo}<span>🔎</span></header><section class="tv-corpo"></section><nav class="tv-bb">${abas.map(([k, n, e]) => `<button data-ir="${k}"><span>${e}</span>${n}</button>`).join("")}</nav>`;
+    const cur = document.createElement("div"); cur.className = "d-cursor" + (modo === "cel" ? " dedo" : "");
+    if (modo === "pc") cur.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 11-6.5 1.2L9.8 21z" fill="#141416" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    d.append(cur); this.cur = cur; caixa.append(d);
+    d.addEventListener("click", e => this.clique(e));
+    d.addEventListener("pointerdown", e => { if (e.isTrusted) this.pararTour(true); });
+    new ResizeObserver(() => this.escala()).observe(caixa);
+    this.ir("hoje");
+  }
+  escala() { this.k = this.caixa.clientWidth / (this.modo === "pc" ? 1100 : 360); this.d.style.transform = `scale(${this.k})`; }
+  ir(nome) {
+    this.tela = nome;
+    this.d.querySelector(".tv-corpo").innerHTML = `<div class="tv-entra">${TV_TELAS[nome](this.modo === "cel", this.st)}</div>`;
+    this.d.querySelectorAll("[data-ir]").forEach(b => b.classList.toggle("on", b.dataset.ir === nome));
+  }
+  aviso(txt) { const t = document.createElement("div"); t.className = "tv-toast"; t.textContent = txt; this.d.querySelector(".tv-corpo").append(t); setTimeout(() => t.remove(), 2200); }
+  clique(e) {
+    const el = s => e.target.closest(s);
+    if (el("[data-ir]")) return this.ir(el("[data-ir]").dataset.ir);
+    if (el("[data-ficha]")) return this.ir("ficha");
+    if (el("[data-lista]")) { this.st.lista = el("[data-lista]").dataset.lista; return this.ir("minhas"); }
+    if (el("[data-spoiler]")) return el("[data-spoiler]").classList.toggle("aberto");
+    if (el("[data-reage]")) { const b = el("[data-reage]"), n = +b.textContent.replace(/\D/g, ""), on = b.classList.toggle("on"); b.textContent = b.textContent.replace(/\d+/, n + (on ? 1 : -1)); return; }
+    if (el("[data-cap]")) { this.st.cap151 = !this.st.cap151; this.ir("ficha"); if (this.st.cap151) this.aviso("Capítulo 151 marcado como visto"); return; }
+    if (el("[data-vi]")) {
+      const b = el("[data-vi]"), v = this.st.ep; b.classList.add("ok"); b.textContent = "Visto ✓";
+      setTimeout(() => { this.st.ep = v >= 7 ? 4 : v + 1; this.ir("hoje"); this.aviso(`T2 · E${v} marcado como visto`); }, 650);
+    }
+  }
+  async apontar(sel) {
+    const el = this.d.querySelector(sel); if (!el || !this.caixa.offsetParent) return;
+    const r = el.getBoundingClientRect(), b = this.d.getBoundingClientRect(), k = this.k || 1;
+    const x = (r.left - b.left + r.width / 2) / k, y = (r.top - b.top + r.height / 2) / k;
+    this.cur.classList.add("on"); this.cur.style.transform = `translate(${x - (this.modo === "cel" ? 17 : 4)}px, ${y - (this.modo === "cel" ? 17 : 3)}px)`;
+    await espera(900);
+    const tq = document.createElement("i"); tq.className = "d-toque"; tq.style.left = x + "px"; tq.style.top = y + "px"; this.d.append(tq); setTimeout(() => tq.remove(), 700);
+    el.click();
+  }
+  async rodarTour(passos, laco) {
+    if (QUIETO) return;
+    const meu = Symbol(); this.tour = meu;
+    do {
+      for (const [sel, ms] of passos) { if (this.tour !== meu) return; await this.apontar(sel); await espera(ms); }
+    } while (laco && this.tour === meu);
+    if (this.tour === meu) { this.tour = null; this.cur.classList.remove("on"); }
+  }
+  pararTour(pelaPessoa) { this.tour = null; this.cur.classList.remove("on"); if (pelaPessoa && this.aoParar) this.aoParar(); }
+}
+const TV_TOUR_PC = [["[data-vi]", 2600], ['[data-ir="minhas"]', 2400], ['[data-lista="terminei"]', 2400], ['[data-ir="gente"]', 1800], ["[data-spoiler]", 2600], ["[data-reage]", 1600], ['[data-ir="hoje"]', 1400], ["[data-ficha]", 2200], ["[data-cap]", 2600], ['[data-ir="perfil"]', 2800], ['[data-ir="hoje"]', 2400]];
+const TV_TOUR_CEL = [['[data-ir="gente"]', 1800], ["[data-spoiler]", 2600], ['[data-ir="minhas"]', 2600], ['[data-ir="hoje"]', 1600], ["[data-vi]", 2600], ["[data-ficha]", 2600], ['[data-ir="perfil"]', 2800], ['[data-ir="hoje"]', 2000]];
+const tvHeroPc = new TvApp(document.getElementById("tvHeroPc"), "pc");
+const tvHeroCel = new TvApp(document.getElementById("tvHeroCel"), "cel");
+setTimeout(() => { tvHeroPc.rodarTour(TV_TOUR_PC, true); }, 1800);
+setTimeout(() => { tvHeroCel.ir("gente"); tvHeroCel.rodarTour(TV_TOUR_CEL.slice(1), true); }, 4200);
+
+/* esteira de pôsteres, peças do bento e a conversa */
+{
+  const todos = ["the-last-of-us", "frieren", "vale-tudo", "stranger-things", "pousando-no-amor", "bluey", "ruptura", "one-piece", "avenida-brasil", "arcane", "wandinha", "jujutsu-kaisen", "o-urso", "uma-advogada-extraordinaria", "round-6", "mania-de-voce", "the-boys", "hora-de-aventura", "a-casa-do-dragao"];
+  const fila = l => l.map(n => `<img class="tv-po" src="${PO(n)}" alt="" loading="lazy">`).join("");
+  const a = fila(todos.slice(0, 10)), b = fila(todos.slice(9).concat(todos.slice(0, 1)));
+  document.getElementById("tvT1").innerHTML = a + a; document.getElementById("tvT2").innerHTML = b + b;
+  document.getElementById("tvPecaHoje").innerHTML = [["the-last-of-us", "The Last of Us", "T2 · E4", "agora"], ["frieren", "Frieren", "T2 · E8", "12h"], ["vale-tudo", "Vale Tudo", "Cap. 152", "21h20"], ["bluey", "Bluey", "T3 · E40", "16h"]]
+    .map(([s, n, e, h], i) => `<div class="lin" style="animation-delay:${i * .1}s"><img src="${PO(s)}" alt=""><div><b>${n}</b><small>${e}</small></div><span class="v">${h}</span></div>`).join("");
+  document.getElementById("tvPecaLista").innerHTML = TV_LISTA.assistindo.slice(0, 6)
+    .map(([s, , p], i) => `<figure style="animation-delay:${i * .07}s"><img src="${PO(s)}" alt=""><div class="tv-prog"><i style="width:${p}%"></i></div></figure>`).join("");
+  document.getElementById("tvConversa").innerHTML = `<div class="tv-ep"><img src="${PO("stranger-things")}" alt=""><div><small>COMENTÁRIOS DO EPISÓDIO</small><br><b style="font-size:19px">Stranger Things · T5 · E4</b><br><small>você já viu · 214 comentários</small></div></div>
+    <div class="tv-post">${tvAv("Nina")}<div><b>Nina</b> <small>viu agora · <span class="tv-est">★★★★★</span></small><p>A trilha desse episódio está absurda. Que direção.</p><div class="tv-reac"><button data-reage>🔥 31</button><button data-reage>😭 4</button></div></div></div>
+    <div class="tv-post">${tvAv("Caio")}<div><b>Caio</b> <small>marcou como spoiler</small><button class="t-spoiler" data-spoiler><span>Não acredito que aquele personagem voltou no final. Ninguém esperava.</span></button><div class="tv-reac"><button data-reage>😱 52</button><button data-reage>🙌 12</button></div></div></div>
+    <div class="tv-post">${tvAv("Duda")}<div><b>Duda</b> <small>há 1 h</small><p>Vou rever a temporada inteira antes do próximo. Alguém topa?</p><div class="tv-reac"><button data-reage>🙋 18</button></div></div></div>`;
+  document.getElementById("tvConversa").addEventListener("click", e => {
+    const s = e.target.closest("[data-spoiler]"); if (s) return s.classList.toggle("aberto");
+    const b = e.target.closest("[data-reage]"); if (b) { const on = b.classList.toggle("on"), n = +b.textContent.replace(/\D/g, ""); b.textContent = b.textContent.replace(/\d+/, n + (on ? 1 : -1)); }
+  });
+}
+
+/* Experimente do mapptv */
+let tvModo = matchMedia("(max-width: 860px)").matches ? "cel" : "pc", tvDemo = null;
+const tvVitrine = document.getElementById("tvVitrine"), tvBtTour = document.getElementById("tvBtTour");
+function tvMontaModo() {
+  tvVitrine.className = "vitrine" + (tvModo === "cel" ? " so-cel" : "");
+  tvVitrine.innerHTML = `<div class="moldura-${tvModo}"><div class="tela-esc" id="tvExpT"></div></div>`;
+  tvDemo = new TvApp(document.getElementById("tvExpT"), tvModo);
+  tvDemo.aoParar = () => { tvBtTour.textContent = "▶ Ver o tour"; };
+  tvBtTour.textContent = "▶ Ver o tour";
+  tvPilula();
+}
+function tvPilula() {
+  document.querySelectorAll("#tvAbas button").forEach(x => x.classList.toggle("on", x.dataset.modo === tvModo));
+  const on = document.querySelector(`#tvAbas button[data-modo="${tvModo}"]`), pil = document.querySelector("#tvAbas .pilula");
+  pil.style.left = on.offsetLeft + "px"; pil.style.width = on.offsetWidth + "px";
+}
+document.getElementById("tvAbas").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.modo !== tvModo) { tvModo = b.dataset.modo; tvMontaModo(); } });
+tvBtTour.addEventListener("click", () => {
+  if (tvDemo.tour) { tvDemo.pararTour(); tvBtTour.textContent = "▶ Ver o tour"; return; }
+  tvBtTour.textContent = "❚❚ Parar o tour"; tvDemo.rodarTour(tvModo === "pc" ? TV_TOUR_PC : TV_TOUR_CEL, false).then(() => { tvBtTour.textContent = "▶ Ver o tour"; });
+});
+tvMontaModo();
+addEventListener("resize", tvPilula);
+
+/* ---------- realms: a demonstração mostra telas reais do jogo (mesa de teste local, sem IA), com áreas de toque por cima ---------- */
+const RI = n => `img/realms/${n}.png`;
+const RL_POVOS = [
+  ["humano","Humano","humano-paladino"],["elfo","Elfo","elfo-mago"],["anao","Anão","anao-guerreiro"],
+  ["halfling","Halfling","halfling-ladino"],["draconato","Draconato","draconato-bardo"],["gnomo","Gnomo","gnomo-feiticeiro"],
+  ["meio-elfo","Meio-Elfo","meio-elfo-patrulheiro"],["meio-orc","Meio-Orc","meio-orc-barbaro"],["tiefling","Tiefling","tiefling-bruxo"],
+];
+/* áreas de toque: [chave, x, y, largura, altura, vai para (tela) ou aviso, rótulo]; posições medidas nas próprias telas */
+const RL_HS = {
+  pc: {
+    inicio: [["criar",390,309,320,48,"aventuras","Criar nova campanha"],["campanhas",390,369,320,59,"mestre","Campanhas"]],
+    aventuras: [["sino",280,188,379,376,"modal","Abrir O Sino de Pedravelha"]],
+    modal: [["sozinho",193,277,714,69,"povo","Jogar sozinho"],["mestro",193,434,714,69,"sala","Eu mestro"]],
+    povo: [["seguir",952,630,120,48,"classe","Continuar"]],
+    classe: [["seguir",952,630,120,48,"atributos","Continuar"]],
+    atributos: [["seguir",952,630,120,48,"mesa","Continuar"]],
+    mesa: [["ficha",659,314,103,77,"ficha","Abrir a ficha de Davi"],["agir",312,575,88,52,"!Você diz o que o herói faz, e o mestre responde na crônica","Agir"],["dados",410,575,106,52,"!Bandeja de dados: do d4 ao d20, com o bônus da ficha","Dados"],["menu",8,6,40,40,"inicio","Voltar ao menu"]],
+    ficha: [["atacar",875,514,112,32,"!Ataque com a espada longa: 1d20 + 5","Atacar +5"],["voltar",28,12,159,41,"mesa","Voltar à mesa"]],
+    sala: [["comecar",540,421,491,48,"mestre","Começar a aventura"],["codigo",129,330,160,40,"!Código copiado. Quem tiver ele entra na mesa","Copiar código"]],
+    mestre: [["proximo",699,74,99,32,"!A vez passa para o próximo da iniciativa","Próximo"],["agora",75,245,164,32,"!O painel sugere o próximo passo, com base na cena","O que faço agora?"],["menu",8,6,40,40,"inicio","Voltar ao menu"]],
+  },
+  cel: {
+    inicio: [["criar",20,338,320,48,"aventuras","Criar nova campanha"],["campanhas",20,398,320,59,"mestre","Campanhas"]],
+    aventuras: [["sino",16,210,328,351,"modal","Abrir O Sino de Pedravelha"]],
+    modal: [["sozinho",33,520,294,89,"povo","Jogar sozinho"]],
+    povo: [["seguir",240,700,108,48,"classe","Continuar"]],
+    classe: [["seguir",240,700,108,48,"atributos","Continuar"]],
+    atributos: [["seguir",240,700,108,48,"mesa","Continuar"]],
+    mesa: [["ficha",250,62,54,63,"ficha","Abrir a ficha de Davi"],["dados",289,436,52,52,"!Bandeja de dados: do d4 ao d20, com o bônus da ficha","Dados"],["menu",4,6,33,40,"inicio","Voltar ao menu"]],
+    ficha: [["voltar",12,12,44,40,"mesa","Voltar à mesa"]],
+    sala: [["codigo",40,362,160,40,"!Código copiado. Quem tiver ele entra na mesa","Copiar código"]],
+    mestre: [["proximo",190,137,99,36,"!A vez passa para o próximo da iniciativa","Próximo"],["menu",4,6,29,40,"inicio","Voltar ao menu"]],
+  },
+};
+class RlApp {
+  constructor(caixa, modo, inicio) {
+    this.caixa = caixa; this.modo = modo; this.tour = null; this.k = 1;
+    const d = document.createElement("div"); d.className = "rlx " + modo; this.d = d;
+    const cur = document.createElement("div"); cur.className = "d-cursor" + (modo === "cel" ? " dedo" : "");
+    if (modo === "pc") cur.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 11-6.5 1.2L9.8 21z" fill="#141416" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    d.append(cur); this.cur = cur; caixa.append(d);
+    d.addEventListener("click", e => { const b = e.target.closest(".rl-hs"); if (b) this.tocar(b.dataset.vai); });
+    d.addEventListener("pointerdown", e => { if (e.isTrusted) this.pararTour(true); });
+    new ResizeObserver(() => this.escala()).observe(caixa);
+    this.ir(inicio || "inicio", true);
+  }
+  escala() { this.k = this.caixa.clientWidth / (this.modo === "pc" ? 1100 : 360); this.d.style.transform = `scale(${this.k})`; }
+  ir(nome, quieto) {
+    this.tela = nome;
+    const L = this.modo === "pc" ? 1100 : 360, A = this.modo === "pc" ? 690 : 760, pc = (v, t) => (v / t * 100).toFixed(2) + "%";
+    const velha = [...this.d.querySelectorAll(".rl-foto,.rl-hs,.rl-toast")];
+    const img = new Image(); img.className = "rl-foto"; img.alt = ""; img.decoding = "async";
+    if (quieto) img.style.animation = "none";
+    img.src = `img/realms/telas/${this.modo}-${nome}.webp`;
+    const pronto = () => { velha.forEach(x => x.remove()); };
+    img.addEventListener("load", () => setTimeout(pronto, 460), { once: true }); img.addEventListener("error", pronto, { once: true });
+    this.d.insertBefore(img, this.cur);
+    for (const [k, x, y, w, h, vai, rot] of RL_HS[this.modo][nome] || []) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "rl-hs"; b.dataset.k = k; b.dataset.vai = vai;
+      b.setAttribute("aria-label", rot); b.title = rot;
+      Object.assign(b.style, { left: pc(x, L), top: pc(y, A), width: pc(w, L), height: pc(h, A) });
+      this.d.insertBefore(b, this.cur);
+    }
+  }
+  tocar(vai) { if (vai[0] === "!") this.aviso(vai.slice(1)); else this.ir(vai); }
+  aviso(txt) { const t = document.createElement("div"); t.className = "rl-toast"; t.textContent = txt; this.d.insertBefore(t, this.cur); setTimeout(() => t.remove(), 2400); }
+  async apontar(k) {
+    const el = this.d.querySelector(`.rl-hs[data-k="${k}"]`); if (!el || !this.caixa.offsetParent) return;
+    const r = el.getBoundingClientRect(), b = this.d.getBoundingClientRect(), s = this.k || 1;
+    const x = (r.left - b.left + r.width / 2) / s, y = (r.top - b.top + r.height / 2) / s;
+    this.cur.classList.add("on"); this.cur.style.transform = `translate(${x - (this.modo === "cel" ? 17 : 4)}px, ${y - (this.modo === "cel" ? 17 : 3)}px)`;
+    await espera(900);
+    const tq = document.createElement("i"); tq.className = "d-toque"; tq.style.left = x + "px"; tq.style.top = y + "px"; this.d.append(tq); setTimeout(() => tq.remove(), 700);
+    el.click();
+  }
+  async rodarTour(passos, laco) {
+    if (QUIETO) return;
+    const meu = Symbol(); this.tour = meu;
+    do {
+      for (const [k, ms] of passos) { if (this.tour !== meu) return; await this.apontar(k); await espera(ms); }
+    } while (laco && this.tour === meu);
+    if (this.tour === meu) { this.tour = null; this.cur.classList.remove("on"); }
+  }
+  pararTour(pelaPessoa) { this.tour = null; this.cur.classList.remove("on"); if (pelaPessoa && this.aoParar) this.aoParar(); }
+}
+/* o tour sai do menu, cria o herói, joga, abre a ficha, volta e depois abre uma mesa como mestre */
+const RL_TOUR_PC = [["criar",2200],["sino",2200],["sozinho",2400],["seguir",2600],["seguir",2600],["seguir",3000],["agir",2600],["ficha",2600],["atacar",2400],["voltar",1800],["menu",2000],
+  ["criar",1800],["sino",1800],["mestro",2600],["codigo",2400],["comecar",3000],["agora",2600],["proximo",2600],["menu",2200]];
+const RL_TOUR_CEL = [["criar",2200],["sino",2200],["sozinho",2400],["seguir",2600],["seguir",2600],["seguir",3000],["ficha",2600],["voltar",1800],["dados",2400],["menu",2000],["campanhas",3000],["proximo",2600],["menu",2200]];
+const rlHeroPc = new RlApp(document.getElementById("rlHeroPc"), "pc", "mesa");
+const rlHeroCel = new RlApp(document.getElementById("rlHeroCel"), "cel", "ficha");
+setTimeout(() => { rlHeroPc.rodarTour([["menu",2000]].concat(RL_TOUR_PC), true); }, 2600);
+setTimeout(() => { rlHeroCel.rodarTour([["voltar",2400],["menu",2000]].concat(RL_TOUR_CEL), true); }, 5200);
+
+/* esteira de cenas e bonecos, peças do bento e a conversa da mesa (texto da aventura de exemplo do jogo) */
+{
+  const cenas = ["vila", "taverna", "estrada", "mina", "cripta", "castelo", "torre_dragao", "trilha"];
+  const bon = ["humano-guerreiro", "anao-guerreiro", "elfo-mago", "halfling-ladino", "draconato-bardo", "meio-orc-barbaro", "tiefling-bruxo", "gnomo-feiticeiro", "humano-clerigo", "meio-elfo-patrulheiro", "elfo-druida", "anao-monge", "goblin", "esqueleto", "aranha", "cultista"];
+  const tile = (n, b) => `<div class="rl-tile-e${b ? " bon" : ""}"><img src="${RI(n)}" alt="" loading="lazy"></div>`;
+  const mistura = (cs, bs) => cs.map((c, i) => tile(c) + tile(bs[i * 2], 1) + tile(bs[i * 2 + 1], 1)).join("");
+  const a = mistura(cenas.slice(0, 4), bon.slice(0, 8)), b = mistura(cenas.slice(4), bon.slice(8));
+  document.getElementById("rlT1").innerHTML = a + a; document.getElementById("rlT2").innerHTML = b + b;
+  document.getElementById("rlPecaCronica").innerHTML = [["📜", "Mestre", "Na vila mineradora, o sino da capela abandonada toca sozinho toda meia-noite."], ["🎲", "Percepção · Davi", "1d20 (14) + 1 = 15 · sucesso"], ["🧝", "Pip · companheiro IA", "Pegadas pequenas na lama da praça. Vão para a capela."]]
+    .map(([q, n, t], i) => `<div class="lin rl-lin" style="animation-delay:${i * .1}s"><span class="q">${q}</span><div><b>${n}</b><small>${t}</small></div></div>`).join("");
+  document.getElementById("rlPecaPovos").innerHTML = RL_POVOS.map(([, n, b], i) => `<figure style="animation-delay:${i * .06}s"><img src="${RI(b)}" alt=""><figcaption>${n}</figcaption></figure>`).join("");
+  const conv = document.getElementById("rlConversa");
+  conv.innerHTML = `<div class="rl-cena"><img src="${RI("vila")}" alt=""><span>Ato 1 · Chegada a Pedravelha</span></div>
+    <div class="rl-msg mestre"><span class="q">📜</span><div><b>Mestre</b><p>A mulher para de martelar e olha para vocês por cima do ombro. “Entrem logo, antes que o sino toque.” No alto da rua, algo na porta da capela chama a sua atenção.</p></div></div>
+    <div class="rl-msg comp"><img src="${RI("halfling-ladino")}" alt=""><div><b>Pip Sombraleve · companheiro IA</b><p>Pip se agacha e segue umas pegadas pequenas na lama da praça.</p></div></div>
+    <div class="rl-msg rol"><img src="${RI("humano-guerreiro")}" alt=""><div><b>Davi · você</b><p>Olho a porta da capela. Teste de Percepção: <span class="res" id="rlRes">1d20 + 1</span></p><button type="button" id="rlRolar">🎲 Rolar o d20</button></div></div>
+    <div class="rl-msg mestre" id="rlResp" hidden><span class="q">📜</span><div><b>Mestre</b><p id="rlRespT"></p></div></div>`;
+  const dados = [14, 6, 19, 3, 11, 20], resp = conv.querySelector("#rlResp"), respT = conv.querySelector("#rlRespT");
+  let i = 0;
+  conv.querySelector("#rlRolar").addEventListener("click", () => {
+    const d = dados[i++ % dados.length], t = d + 1, ok = t >= 12;
+    conv.querySelector("#rlRes").textContent = `1d20 (${d}) + 1 = ${t} · ${ok ? "sucesso" : "falha"}`;
+    respT.textContent = ok ? "As tábuas da capela são novas, e os pregos foram batidos por dentro. Alguém esteve lá há pouco tempo."
+      : "A porta parece só uma porta velha. Mas o silêncio da rua, de repente, pesa.";
+    resp.hidden = false;
+  });
+}
+
+/* Experimente do realms */
+let rlModo = matchMedia("(max-width: 860px)").matches ? "cel" : "pc", rlDemo = null;
+const rlVitrine = document.getElementById("rlVitrine"), rlBtTour = document.getElementById("rlBtTour");
+function rlMontaModo() {
+  rlVitrine.className = "vitrine" + (rlModo === "cel" ? " so-cel" : "");
+  rlVitrine.innerHTML = `<div class="moldura-${rlModo}"><div class="tela-esc" id="rlExpT"></div></div>`;
+  rlDemo = new RlApp(document.getElementById("rlExpT"), rlModo);
+  rlDemo.aoParar = () => { rlBtTour.textContent = "▶ Ver o tour"; };
+  rlBtTour.textContent = "▶ Ver o tour";
+  rlPilula();
+}
+function rlPilula() {
+  document.querySelectorAll("#rlAbas button").forEach(x => x.classList.toggle("on", x.dataset.modo === rlModo));
+  const on = document.querySelector(`#rlAbas button[data-modo="${rlModo}"]`), pil = document.querySelector("#rlAbas .pilula");
+  pil.style.left = on.offsetLeft + "px"; pil.style.width = on.offsetWidth + "px";
+}
+document.getElementById("rlAbas").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.modo !== rlModo) { rlModo = b.dataset.modo; rlMontaModo(); } });
+rlBtTour.addEventListener("click", () => {
+  if (rlDemo.tour) { rlDemo.pararTour(); rlBtTour.textContent = "▶ Ver o tour"; return; }
+  rlBtTour.textContent = "❚❚ Parar o tour"; rlDemo.rodarTour(rlModo === "pc" ? RL_TOUR_PC : RL_TOUR_CEL, false).then(() => { rlBtTour.textContent = "▶ Ver o tour"; });
+});
+rlMontaModo();
+addEventListener("resize", rlPilula);
+
 /* números que contam */
 function conta(el) {
   const alvo = +el.dataset.conta, mais = el.dataset.mais || "", t0 = performance.now();
@@ -873,6 +1652,46 @@ const escuro = () => raiz.dataset.theme === "dark";
 const pinta = () => { btTema.innerHTML = escuro() ? SOL : LUA; btTema.querySelector("svg")?.setAttribute("style", "fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"); };
 btTema.addEventListener("click", () => { raiz.dataset.theme = escuro() ? "light" : "dark"; pinta(); });
 pinta();
+
+/* site único (opção B): o mapp abre como sempre; o seletor do topo troca a visão inteira, sem recarregar.
+   O endereço ganha #realms ou #tv, para o link cair direto na visão certa; as âncoras das seções seguem sendo do mapp. */
+const VISOES = {
+  mapp: { titulo: document.title, cor: () => escuro() ? "#2B2D31" : "#F7F7F5" },
+  realms: { titulo: "realms · RPG de mesa com mestre IA", cor: () => escuro() ? "#19191c" : "#1e1410" },
+  tv: { titulo: "mapptv · Tudo que tem episódio", cor: () => escuro() ? "#13161C" : "#F1F4F8" },
+};
+const corTopo = document.querySelector('meta[name="theme-color"]');
+const visaoDaHash = () => ({ "#realms": "realms", "#tv": "tv" })[location.hash] || "mapp";
+function mostrarVisao(v, topo) {
+  const mudou = document.body.dataset.visao !== v;
+  document.body.dataset.visao = v;
+  document.querySelectorAll("main[data-visao-de]").forEach(m => { m.hidden = m.dataset.visaoDe !== v; });
+  document.querySelectorAll(".projetos button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.title = VISOES[v].titulo;
+  corTopo.content = VISOES[v].cor();
+  if (v === "tv") tvPilula();
+  if (v === "realms") rlPilula();
+  if (mudou && topo) scrollTo({ top: 0, behavior: "instant" });
+}
+document.querySelectorAll(".projetos button").forEach(b => b.addEventListener("click", () => {
+  const v = b.dataset.v;
+  if (v === visaoDaHash() && v === document.body.dataset.visao) return scrollTo({ top: 0, behavior: "smooth" });
+  if (v === "mapp") history.pushState(null, "", location.pathname + location.search);
+  else history.pushState(null, "", "#" + v);
+  mostrarVisao(v, true);
+}));
+addEventListener("popstate", () => mostrarVisao(visaoDaHash(), true));
+addEventListener("hashchange", () => {
+  const v = visaoDaHash();
+  mostrarVisao(v, v !== "mapp");
+  if (v === "mapp" && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});
+/* os links internos das visões novas rolam dentro da visão, sem mexer no endereço */
+document.querySelectorAll("[data-rola]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({ behavior: "smooth" });
+}));
+btTema.addEventListener("click", () => { corTopo.content = VISOES[document.body.dataset.visao].cor(); });
+mostrarVisao(visaoDaHash(), false);
 </script>
 </body>
 </html>
