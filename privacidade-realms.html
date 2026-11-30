@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>realms · Política de privacidade</title>
+<meta name="description" content="O que o realms guarda, o que vai para a IA mestre, quem vê o quê e os limites de cada proteção.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1a1220">
+<meta property="og:type" content="article">
+<meta property="og:title" content="realms · Política de privacidade">
+<meta property="og:description" content="O que o realms guarda, o que vai para a IA mestre, quem vê o quê e os limites de cada proteção.">
+<meta property="og:url" content="https://usemapp.tech/privacidade-realms.html">
+<meta property="og:image" content="https://usemapp.tech/img/capa.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://usemapp.tech/privacidade-realms.html">
+<link rel="icon" href="img/realms.svg">
+<style>
+/* cores: guia de marca do realms (web/marca.html): linho, brilho, tinta, aço escuro, osso, verde-mata, ouro claro, bronze */
+:root{
+  --pagina:#E8E2D0; --faixa:#F4F1EA; --tx:#1A1220; --tx2:#565D70; --linha:#B8AE94;
+  --link:#1F6B4A; --limite-s:#F6DC8C; --limite-t:#6E4A1C;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pagina);color:var(--tx);font:16.5px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:750;letter-spacing:-.02em;margin:0}
+a{color:var(--link);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.miolo{max-width:760px;margin:0 auto;padding:0 20px}
+.topo{display:flex;align-items:center;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;letter-spacing:-.02em;color:var(--tx);text-decoration:none}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.035em;margin-top:38px}
+.data{color:var(--tx2);margin:12px 0 0}
+.resumo{background:var(--faixa);box-shadow:0 1px 2px rgba(26,18,32,.08),0 6px 16px rgba(26,18,32,.08);border-radius:24px;padding:22px 24px;margin:30px 0 0}
+.resumo p{margin:0}.resumo p+p{margin-top:8px}
+h2{font-size:25px;margin:46px 0 0}
+p,ul{margin:12px 0 0}
+ul{padding-left:22px}li{margin-top:8px}
+.limite{background:var(--limite-s);border-radius:16px;padding:14px 16px}
+.limite b{color:var(--limite-t)}
+.rodape{margin:60px 0 0;padding:26px 0 60px;border-top:1px solid var(--linha);color:var(--tx2);font-size:14px;display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="miolo">
+  <header class="topo"><a class="marca" href="index.html#realms"><img src="img/realms.svg" alt="" width="30" height="30"><span>realms</span></a></header>
+<main>
+  <h1>Política de privacidade</h1>
+  <p class="data">Atualizada em 29 de novembro de 2026</p>
+
+  <div class="resumo">
+    <p><b>Em poucas palavras:</b> o realms é um projeto pessoal para jogar RPG de mesa com amigos, com uma IA no papel
+      de mestre. Não tem anúncios, não rastreia ninguém e não vende dados. Só entra quem está na lista de convidados.</p>
+    <p>O que se escreve na mesa e as fichas vão para a IA. Esta página diz também o que <b>não</b> está protegido. Se
+      algo aqui deixar de ser verdade, é um defeito do app.</p>
+  </div>
+
+  <h2>Quem somos</h2>
+  <p>O realms é mantido por uma pessoa (o administrador), para uso próprio e de amigos convidados. Não há empresa por
+    trás, não é um serviço aberto ao público e ainda não passou por auditoria externa. Ele é separado do mapp e do
+    mapptv: outro serviço, outro banco de dados e outro usuário do sistema.</p>
+
+  <h2>O que o realms guarda</h2>
+  <ul>
+    <li><b>A sua conta.</b> O nome de usuário, o nome que aparece na mesa, a senha (só o resultado de uma conta
+      matemática de mão única, nunca a senha em si), quando a conta foi criada e quando você entrou pela última vez.</li>
+    <li><b>O login.</b> Um cookie que mantém você conectado por até 30 dias. No servidor fica só uma impressão do
+      cookie, não ele em si.</li>
+    <li><b>As mesas.</b> Os personagens e as fichas, as peças e o mapa, e o registro do que aconteceu na mesa (as
+      últimas mil falas e jogadas), além de quem participa de cada mesa.</li>
+    <li><b>As campanhas.</b> Quando alguém envia o livro de uma campanha, o realms guarda só o texto tirado dele, não o
+      arquivo enviado.</li>
+    <li><b>Troca de senha.</b> Se você esquecer a senha, o administrador gera um código que vale por 1 hora.</li>
+    <li><b>No seu navegador.</b> As suas preferências de tela ficam no próprio navegador, não no servidor.</li>
+  </ul>
+  <p>O realms não guarda o seu endereço IP. Ele é usado só na memória, para limitar tentativas repetidas, e some
+    quando o serviço reinicia. Não há registro de cada acesso.</p>
+
+  <h2>Quem vê o quê</h2>
+  <p>O que acontece numa mesa (falas, jogadas, fichas e mapa) é visto por quem participa dela. A campanha enviada é
+    usada nas mesas de quem a enviou. Não há perfil público nem nada visível fora das mesas.</p>
+  <p class="limite"><b>Limites.</b> Quem está na mesa pode copiar o que viu. E não existe tela que mostre ao
+    administrador as suas mesas, mas quem controla a máquina consegue ler o banco (veja abaixo).</p>
+
+  <h2>Onde ficam os dados</h2>
+  <p>O realms roda num servidor alugado pelo administrador (uma máquina virtual). O caminho até ele passa pela
+    Cloudflare: ela confere se o seu e-mail está na lista de convidados e leva os pedidos por um túnel, sem nenhuma
+    porta do servidor aberta para a internet. Os dados ficam numa pasta que só o serviço do realms lê.</p>
+  <p>Há cópias de segurança: uma por dia, guardadas por 14 dias na própria máquina, e cópias cifradas, guardadas por
+    7 dias na máquina e num serviço de armazenamento externo (Backblaze B2) que impede apagar antes do prazo.</p>
+  <p class="limite"><b>Limites.</b> O banco de dados e as cópias diárias na máquina não são cifrados. Quem controla a
+    máquina consegue ler tudo. É a Cloudflare que abre o HTTPS: ela tem acesso ao tráfego em trânsito (como qualquer
+    serviço desse tipo) e fica sabendo o seu e-mail e de onde você acessa. A empresa que aluga a máquina virtual tem
+    acesso físico a ela.</p>
+
+  <h2>O que sai do realms</h2>
+  <p>Só o que é preciso para cada função:</p>
+  <ul>
+    <li><b>A IA mestre (Anthropic).</b> O mestre é o Claude, uma IA da Anthropic. A cada jogada vão para ela o texto
+      da campanha, o que se escreve na mesa e as fichas. Não vão o seu e-mail nem a sua senha. A Anthropic apaga o
+      pedido em até 30 dias e não usa para treinar a IA; só guarda mais se a lei pedir ou se o pedido for marcado como
+      abuso (até 2 anos). Se o livro da campanha for um PDF escaneado (só imagens), o arquivo vai inteiro para a IA ler.
+      A tela de entrada do realms já avisa que o que se escreve na mesa e as fichas vão para a IA.</li>
+    <li><b>Voz e vídeo.</b> A chamada vai direto de um aparelho para o outro; o servidor do realms só ajuda os dois a se
+      encontrarem e não recebe o som nem a imagem. Para isso, o seu navegador pergunta a um servidor do Google qual é o
+      seu endereço na internet, e as outras pessoas da chamada ficam sabendo o seu endereço IP.</li>
+    <li><b>Fontes de letra.</b> As fontes do app vêm do Google Fonts, então o Google fica sabendo o seu IP quando a
+      página abre.</li>
+  </ul>
+  <p>Nada mais sai: não há anúncios, análise de uso, rastreadores nem venda de dados.</p>
+
+  <h2>Seus dados</h2>
+  <p>Quem cria uma mesa ou envia uma campanha pode apagá-la no app. Para apagar a conta ou pedir uma cópia dos seus
+    dados, escreva para o contato abaixo: por enquanto o app não tem botão para isso.</p>
+  <p class="limite"><b>Limites.</b> Ao apagar uma conta, as mesas que ela criou continuam existindo até quem
+    administra apagar também; peça junto se quiser. O que já foi para as cópias de segurança some quando cada cópia
+    vence (até 14 dias na máquina; no armazenamento externo, depois do prazo dele).</p>
+
+  <h2>Contato</h2>
+  <p><a href="mailto:devops.mapp@gmail.com">devops.mapp@gmail.com</a></p>
+</main>
+  <footer class="rodape"><span>realms · RPG de mesa com mestre IA</span><span>·</span><a href="index.html#realms">Voltar ao início</a></footer>
+</div>
+</body>
+</html>
